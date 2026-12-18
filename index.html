@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="무지개 그림책">
+  <title>무지개 그림책 — 5세 아이패드 색칠·그림 놀이</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --focus: #c2207f;
+      --canvas-paper: #ffffff;
+      --backdrop-scrim: rgb(46 26 40 / 0.45);
+      --pearl-sheen: rgb(255 255 255 / 0.65);
+      --hold-fill: rgb(197 48 48 / 0.16);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Korean + DM Sans) */
+      --font-headline: 'Noto Sans KR', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans KR', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans KR', 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-swatch: 0 2px 8px rgb(46 26 40 / 0.16);
+      --text-shadow-pearl: 0 1px 2px rgb(46 26 40 / 0.35);
+      --pop-scale: scale(1.04);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-md) var(--space-md);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .brand-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-sky {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .btn-danger-hold {
+      background-color: var(--surface-container);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-danger-hold .hold-progress {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background-color: var(--hold-fill);
+      pointer-events: none;
+      transition: width 40ms linear;
+    }
+
+    .btn-danger-hold.holding {
+      border-color: var(--error);
+      transform: scale(0.98);
+    }
+
+    .btn-label-text {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    /* Left Tool Rail */
+    .tool-rail {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tool-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+
+    .tool-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-xs) var(--space-xs);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background-color: var(--surface-container-high);
+    }
+
+    .tool-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .tool-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .tool-btn.active-grape {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .tool-icon {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Boundary Guard Pill */
+    .guard-toggle {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .guard-toggle.is-on {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Size Dots */
+    .size-selector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      width: 100%;
+      padding-top: var(--space-xs);
+    }
+
+    .size-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .size-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .size-dot-btn {
+      width: 30px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      background-color: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .size-dot-btn:hover {
+      transform: var(--pop-scale);
+    }
+
+    .size-dot-btn.active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .size-dot {
+      border-radius: var(--rounded-full);
+      background-color: var(--on-surface);
+      display: block;
+    }
+
+    .size-dot-sm { width: 8px; height: 8px; }
+    .size-dot-md { width: 14px; height: 14px; }
+    .size-dot-lg { width: 20px; height: 20px; }
+
+    /* Center Stage */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-width: 0;
+      min-height: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-card {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 4 / 3;
+      max-height: calc(100dvh - 230px);
+      background-color: var(--canvas-paper);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      overflow: hidden;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-card canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    #paint-canvas {
+      z-index: 1;
+      cursor: crosshair;
+    }
+
+    #lineart-canvas {
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #lineart-canvas.blend-multiply {
+      mix-blend-mode: multiply;
+    }
+
+    /* Missing PNG Friendly Banner */
+    .fallback-banner {
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      right: var(--space-sm);
+      z-index: 5;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .fallback-banner[hidden] {
+      display: none;
+    }
+
+    .fallback-text {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      max-width: 56ch;
+    }
+
+    .fallback-text strong {
+      color: var(--primary);
+    }
+
+    .fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .btn-compact {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Stamp Sub-bar */
+    .stamp-bar {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xs) var(--space-md);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .stamp-bar[hidden] {
+      display: none;
+    }
+
+    .stamp-chip {
+      min-height: 44px;
+      min-width: 48px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stamp-chip:hover {
+      transform: var(--pop-scale);
+    }
+
+    .stamp-chip.active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Bottom Palette Dock */
+    .palette-dock {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .palette-mode-switch {
+      display: inline-flex;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      padding: 4px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mode-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .mode-pill.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .mode-pill.active-pearl {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .swatch-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      padding: 6px 4px;
+      flex: 1 1 320px;
+      scrollbar-width: thin;
+    }
+
+    .swatch-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: var(--rounded-full);
+      border: 3px solid var(--surface-container-low);
+      box-shadow: var(--shadow-swatch);
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      padding: 0;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.18);
+      border-color: var(--on-surface);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .swatch-btn.is-pearl::after {
+      content: '✦';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--pearl-sheen);
+      text-shadow: var(--text-shadow-pearl);
+      pointer-events: none;
+    }
+
+    /* Status Toast */
+    .status-toast {
+      position: fixed;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background-color: var(--on-surface);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      box-shadow: var(--shadow-pink-deep);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .status-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop-scrim);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      width: 100%;
+      max-width: 880px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+
+    .modal-body {
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .template-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      border: 3px solid transparent;
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .template-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .template-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .template-card:hover {
+      transform: var(--lift);
+    }
+
+    .template-card.selected {
+      border-color: var(--primary);
+    }
+
+    .template-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .template-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .template-thumb-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: var(--space-xs);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+    }
+
+    .template-name {
+      font-weight: 800;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .template-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .badge-saved {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.6875rem;
+    }
+
+    /* Info Box / Free Sites Guide */
+    .guide-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .guide-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .guide-card h4 {
+      margin: 0;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .guide-domain {
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 0.8125rem;
+    }
+
+    /* Photo Lineart Modal */
+    .photo-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-field label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .control-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+    }
+
+    .photo-preview-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 380px;
+      background-color: var(--canvas-paper);
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-preview-wrap canvas {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .photo-tip {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Mobile / Narrow Pane Breakpoint */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-xs);
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-rail {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .tool-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: auto;
+      }
+
+      .tool-btn {
+        width: auto;
+        min-width: 62px;
+        min-height: 48px;
+        padding: var(--space-xs) var(--space-sm);
+      }
+
+      .guard-toggle {
+        width: auto;
+        min-height: 48px;
+        padding: var(--space-xs) var(--space-sm);
+      }
+
+      .size-selector {
+        width: auto;
+        flex-direction: row;
+        padding-top: 0;
+      }
+
+      .canvas-card {
+        max-height: 55dvh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <h1 class="brand-title">
+          <span aria-hidden="true">🌈</span>
+          <span>무지개 <em>그림책</em></span>
+        </h1>
+        <button type="button" class="btn btn-primary" id="btn-open-templates">
+          <span class="btn-label-text">
+            <span aria-hidden="true">🖼️</span>
+            <span id="current-template-label">버섯 위 꼬마 요정</span>
+          </span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-open-photo">
+          <span class="btn-label-text">
+            <span aria-hidden="true">📷</span>
+            <span>사진 도안</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-soft" id="btn-sound-toggle" aria-pressed="true">
+          <span class="btn-label-text" id="sound-toggle-label">🔊 소리 켜짐</span>
+        </button>
+        <button type="button" class="btn btn-sky" id="btn-save-png">
+          <span class="btn-label-text">💾 저장하기</span>
+        </button>
+        <button type="button" class="btn btn-danger-hold" id="btn-hold-clear" aria-label="길게 눌러서 그림 지우기">
+          <span class="hold-progress" id="hold-clear-progress"></span>
+          <span class="btn-label-text" id="hold-clear-label">🗑️ 길게 눌러 지우기</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="tool-rail" aria-label="그리기 도구">
+        <div class="tool-group">
+          <button type="button" class="tool-btn active" id="tool-brush" data-tool="brush">
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+            </span>
+            <span>붓</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="tool-fill" data-tool="fill">
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg>
+            </span>
+            <span>채우기</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="tool-stamp" data-tool="stamp">
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span>도장</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="tool-eraser" data-tool="eraser">
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+            </span>
+            <span>지우개</span>
+          </button>
+
+          <button type="button" class="tool-btn" id="btn-undo" disabled>
+            <span class="tool-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+            </span>
+            <span id="undo-label">되돌리기</span>
+          </button>
+        </div>
+
+        <button type="button" class="guard-toggle is-on" id="btn-boundary-guard" aria-pressed="true">
+          <span aria-hidden="true">🛡️</span>
+          <span id="guard-status-text">선 밖 보호<br>켜짐</span>
+        </button>
+
+        <div class="size-selector">
+          <span class="size-label">크기</span>
+          <div class="size-row">
+            <button type="button" class="size-dot-btn" data-size="12" aria-label="작은 굵기">
+              <span class="size-dot size-dot-sm"></span>
+            </button>
+            <button type="button" class="size-dot-btn active" data-size="26" aria-label="보통 굵기">
+              <span class="size-dot size-dot-md"></span>
+            </button>
+            <button type="button" class="size-dot-btn" data-size="46" aria-label="큰 굵기">
+              <span class="size-dot size-dot-lg"></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="stage-column" aria-label="그림판">
+        <div class="stamp-bar" id="stamp-bar" hidden>
+          <button type="button" class="stamp-chip active" data-stamp="heart">❤️ 하트</button>
+          <button type="button" class="stamp-chip" data-stamp="star">⭐ 별</button>
+          <button type="button" class="stamp-chip" data-stamp="flower">🌸 꽃</button>
+          <button type="button" class="stamp-chip" data-stamp="sparkle">✨ 반짝이</button>
+          <button type="button" class="stamp-chip" data-stamp="crown">👑 왕관</button>
+          <button type="button" class="stamp-chip" data-stamp="butterfly">🦋 나비</button>
+        </div>
+
+        <div class="canvas-card" id="canvas-card">
+          <canvas id="paint-canvas" width="1200" height="900" aria-label="색칠하는 도화지"></canvas>
+          <canvas id="lineart-canvas" width="1200" height="900" aria-hidden="true"></canvas>
+
+          <div class="fallback-banner" id="fallback-banner" hidden>
+            <div class="fallback-text" id="fallback-text">
+              같은 폴더에서 도안 PNG 파일을 찾지 못했어요. GitHub Pages에 <strong>index.html</strong>과 도안 PNG 10장을 함께 올리면 바로 열려요!
+            </div>
+            <div class="fallback-actions">
+              <button type="button" class="btn btn-primary btn-compact" id="btn-fallback-practice">✨ 연습 도안 켜기</button>
+              <button type="button" class="btn btn-secondary btn-compact" id="btn-fallback-photo">📷 사진 불러오기</button>
+              <button type="button" class="btn btn-soft btn-compact" id="btn-fallback-blank">📄 빈 도화지</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="palette-dock" aria-label="색상 팔레트">
+      <div class="palette-mode-switch" role="tablist" aria-label="물감 종류">
+        <button type="button" class="mode-pill active" id="tab-basic-colors" role="tab" aria-selected="true">🎨 일반 20색</button>
+        <button type="button" class="mode-pill" id="tab-pearl-colors" role="tab" aria-selected="false">✨ 펄·글리터 20색</button>
+      </div>
+      <div class="swatch-strip" id="swatch-strip"></div>
+    </footer>
+  </div>
+
+  <!-- Template Selector Modal -->
+  <div class="modal-backdrop" id="template-modal" hidden role="dialog" aria-modal="true" aria-labelledby="template-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="template-modal-title">어떤 도안에 색칠할까요?</h2>
+        <button type="button" class="btn btn-soft" id="btn-close-templates">닫기 ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button type="button" class="btn btn-primary btn-compact" id="subtab-templates">🎨 기본 도안 10종 + 빈 도화지</button>
+          <button type="button" class="btn btn-soft btn-compact" id="subtab-sites">🌐 무료 도안 찾는 곳 &amp; 배포 안내</button>
+        </div>
+
+        <div id="panel-templates">
+          <div class="template-grid" id="template-grid"></div>
+        </div>
+
+        <div id="panel-sites" hidden>
+          <div class="guide-list">
+            <div class="guide-card">
+              <h4>1. GitHub Pages 배포 방법</h4>
+              <p>이 <strong>index.html</strong> 파일과 10개의 PNG 도안 파일(예: coloring_fairy_mushroom.png)을 같은 폴더에 올려 GitHub Pages를 켜면 아이패드 Safari에서 바로 실행할 수 있어요.</p>
+              <span class="guide-domain">Safari 공유 버튼 → 홈 화면에 추가 → 웹 앱으로 열기</span>
+            </div>
+            <div class="guide-card">
+              <h4>2. Wikimedia Commons</h4>
+              <p>CC·퍼블릭 도메인 라이선스가 명시된 아동용 컬러링북 이미지가 풍부한 공용 아카이브입니다.</p>
+              <span class="guide-domain">commons.wikimedia.org (Category: Printable coloring books)</span>
+            </div>
+            <div class="guide-card">
+              <h4>3. Openclipart &amp; FreeSVG</h4>
+              <p>CC0 퍼블릭 도메인 벡터 클립아트가 많아 깔끔한 외곽선 PNG/SVG 도안을 저장해 활용하기 좋아요.</p>
+              <span class="guide-domain">openclipart.org · freesvg.org</span>
+            </div>
+            <div class="guide-card">
+              <h4>4. Color Our Collections</h4>
+              <p>세계 여러 도서관과 박물관이 매년 공개하는 무료 고전 일러스트 컬러링 시트 컬렉션입니다.</p>
+              <span class="guide-domain">각 도서관·박물관 아카이브 (Color Our Collections)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo to Lineart Modal -->
+  <div class="modal-backdrop" id="photo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="photo-modal-title">내 사진으로 색칠 도안 만들기</h2>
+        <button type="button" class="btn btn-soft" id="btn-close-photo">닫기 ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="photo-controls">
+          <div class="control-field">
+            <label for="photo-file-input">사진 고르기 또는 카메라 촬영</label>
+            <input type="file" id="photo-file-input" accept="image/*">
+          </div>
+
+          <div class="control-field">
+            <label for="photo-mode-select">도안 선 스타일</label>
+            <select id="photo-mode-select" class="btn btn-soft" style="width: 100%; justify-content: flex-start;">
+              <option value="clean">채우기용 깔끔한 선 (추천)</option>
+              <option value="sketch">스케치 느낌</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label for="photo-threshold-range">선 진하기 조절 (<span id="photo-threshold-val">55</span>)</label>
+            <input type="range" id="photo-threshold-range" min="15" max="90" value="55">
+          </div>
+        </div>
+
+        <div class="photo-preview-wrap" id="photo-preview-wrap">
+          <canvas id="photo-preview-canvas" width="800" height="600" hidden></canvas>
+          <span id="photo-placeholder-text">위에서 아이가 좋아하는 인형, 꽃, 가족 사진을 골라주세요!</span>
+        </div>
+
+        <p class="photo-tip">💡 실사 사진은 자잘한 선이 많을 수 있어서, 도안을 적용한 뒤 <strong>붓 도구</strong>로 색칠하면 훨씬 예쁘게 완성돼요.</p>
+
+        <div style="display: flex; justify-content: flex-end; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" id="btn-apply-photo" disabled>이 도안으로 색칠하기 ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      const CANVAS_W = 1200;
+      const CANVAS_H = 900;
+      const MAX_UNDO = 15;
+
+      const TEMPLATES = [
+        { id: `fairy_mushroom`, file: `coloring_fairy_mushroom.png`, name: `버섯 위 꼬마 요정`, icon: `🍄` },
+        { id: `rainbow_unicorn`, file: `coloring_rainbow_unicorn.png`, name: `무지개 유니콘`, icon: `🦄` },
+        { id: `cat_baker`, file: `coloring_cat_baker.png`, name: `고양이 제빵사`, icon: `🐱` },
+        { id: `princess_castle`, file: `coloring_princess_castle.png`, name: `동화 속 공주와 성`, icon: `🏰` },
+        { id: `bunny_cake`, file: `coloring_bunny_cake.png`, name: `토끼와 생일 케이크`, icon: `🐰` },
+        { id: `butterfly_flowers`, file: `coloring_butterfly_flowers.png`, name: `나비와 꽃 정원`, icon: `🦋` },
+        { id: `mermaid_princess`, file: `coloring_mermaid_princess.png`, name: `인어공주와 조개`, icon: `🧜‍♀️` },
+        { id: `ballerina_princess`, file: `coloring_ballerina_princess.png`, name: `발레리나 공주`, icon: `🩰` },
+        { id: `flower_princess`, file: `coloring_flower_princess.png`, name: `꽃 화관 공주`, icon: `🌸` },
+        { id: `icecream_party`, file: `coloring_icecream_party.png`, name: `아이스크림 파티`, icon: `🍦` },
+        { id: `blank`, file: null, name: `빈 도화지`, icon: `📄` }
+      ];
+
+      const BASIC_COLORS = [
+        { hex: `#ff3b5c`, name: `딸기 빨강` },
+        { hex: `#ff7a33`, name: `귤 주황` },
+        { hex: `#ffd426`, name: `해님 노랑` },
+        { hex: `#9be02c`, name: `연두` },
+        { hex: `#22c55e`, name: `초록` },
+        { hex: `#14b8a6`, name: `민트` },
+        { hex: `#38bdf8`, name: `하늘` },
+        { hex: `#2563eb`, name: `파랑` },
+        { hex: `#6366f1`, name: `남보라` },
+        { hex: `#9333ea`, name: `포도 보라` },
+        { hex: `#ec4899`, name: `핫핑크` },
+        { hex: `#f9a8d4`, name: `베이비 핑크` },
+        { hex: `#fda4af`, name: `복숭아` },
+        { hex: `#fed7aa`, name: `살구` },
+        { hex: `#fef08a`, name: `레몬 크림` },
+        { hex: `#bae6fd`, name: `구름 하늘` },
+        { hex: `#d8b4fe`, name: `라벤더` },
+        { hex: `#a16207`, name: `초코 갈색` },
+        { hex: `#94a3b8`, name: `은빛 회색` },
+        { hex: `#1e1b2e`, name: `까만 밤` }
+      ];
+
+      const PEARL_COLORS = [
+        { hex: `#e11d48`, name: `루비 펄`, fleck: `#ffe4e6` },
+        { hex: `#f97316`, name: `선셋 글리터`, fleck: `#fef08a` },
+        { hex: `#eab308`, name: `황금 골드 펄`, fleck: `#ffffff` },
+        { hex: `#84cc16`, name: `라임 슈가 펄`, fleck: `#ecfccb` },
+        { hex: `#10b981`, name: `에메랄드 펄`, fleck: `#d1fae5` },
+        { hex: `#06b6d4`, name: `인어 민트 펄`, fleck: `#cffafe` },
+        { hex: `#0ea5e9`, name: `사파이어 펄`, fleck: `#e0f2fe` },
+        { hex: `#3b82f6`, name: `별빛 블루 펄`, fleck: `#dbeafe` },
+        { hex: `#7c3aed`, name: `바이올렛 펄`, fleck: `#ede9fe` },
+        { hex: `#a855f7`, name: `라일락 글리터`, fleck: `#fae8ff` },
+        { hex: `#db2777`, name: `프린세스 핑크 펄`, fleck: `#fce7f3` },
+        { hex: `#f472b6`, name: `솜사탕 글리터`, fleck: `#ffffff` },
+        { hex: `#fb7185`, name: `코랄 쉬머`, fleck: `#fff1f2` },
+        { hex: `#fbbf24`, name: `꿀빛 샴페인`, fleck: `#fef9c3` },
+        { hex: `#2dd4bf`, name: `바다 요정 펄`, fleck: `#f0fdfa` },
+        { hex: `#818cf8`, name: `오로라 펄`, fleck: `#e0e7ff` },
+        { hex: `#c084fc`, name: `유니콘 펄`, fleck: `#f5f3ff` },
+        { hex: `#b45309`, name: `카라멜 브론즈 펄`, fleck: `#fde68a` },
+        { hex: `#cbd5e1`, name: `실버 다이아 펄`, fleck: `#ffffff` },
+        { hex: `#475569`, name: `별밤 스페이스 펄`, fleck: `#fef08a` }
+      ];
+
+      // DOM References
+      const paintCanvas = document.getElementById(`paint-canvas`);
+      const lineartCanvas = document.getElementById(`lineart-canvas`);
+      const paintCtx = paintCanvas ? paintCanvas.getContext(`2d`, { willReadFrequently: true }) : null;
+      const lineartCtx = lineartCanvas ? lineartCanvas.getContext(`2d`, { willReadFrequently: true }) : null;
+
+      const btnOpenTemplates = document.getElementById(`btn-open-templates`);
+      const currentTemplateLabel = document.getElementById(`current-template-label`);
+      const btnOpenPhoto = document.getElementById(`btn-open-photo`);
+      const btnSoundToggle = document.getElementById(`btn-sound-toggle`);
+      const soundToggleLabel = document.getElementById(`sound-toggle-label`);
+      const btnSavePng = document.getElementById(`btn-save-png`);
+      const btnHoldClear = document.getElementById(`btn-hold-clear`);
+      const holdClearProgress = document.getElementById(`hold-clear-progress`);
+      const holdClearLabel = document.getElementById(`hold-clear-label`);
+
+      const toolBrush = document.getElementById(`tool-brush`);
+      const toolFill = document.getElementById(`tool-fill`);
+      const toolStamp = document.getElementById(`tool-stamp`);
+      const toolEraser = document.getElementById(`tool-eraser`);
+      const btnUndo = document.getElementById(`btn-undo`);
+      const undoLabel = document.getElementById(`undo-label`);
+      const btnBoundaryGuard = document.getElementById(`btn-boundary-guard`);
+      const guardStatusText = document.getElementById(`guard-status-text`);
+      const stampBar = document.getElementById(`stamp-bar`);
+      const fallbackBanner = document.getElementById(`fallback-banner`);
+      const fallbackText = document.getElementById(`fallback-text`);
+      const btnFallbackPractice = document.getElementById(`btn-fallback-practice`);
+      const btnFallbackPhoto = document.getElementById(`btn-fallback-photo`);
+      const btnFallbackBlank = document.getElementById(`btn-fallback-blank`);
+
+      const tabBasicColors = document.getElementById(`tab-basic-colors`);
+      const tabPearlColors = document.getElementById(`tab-pearl-colors`);
+      const swatchStrip = document.getElementById(`swatch-strip`);
+
+      const templateModal = document.getElementById(`template-modal`);
+      const btnCloseTemplates = document.getElementById(`btn-close-templates`);
+      const subtabTemplates = document.getElementById(`subtab-templates`);
+      const subtabSites = document.getElementById(`subtab-sites`);
+      const panelTemplates = document.getElementById(`panel-templates`);
+      const panelSites = document.getElementById(`panel-sites`);
+      const templateGrid = document.getElementById(`template-grid`);
+
+      const photoModal = document.getElementById(`photo-modal`);
+      const btnClosePhoto = document.getElementById(`btn-close-photo`);
+      const photoFileInput = document.getElementById(`photo-file-input`);
+      const photoModeSelect = document.getElementById(`photo-mode-select`);
+      const photoThresholdRange = document.getElementById(`photo-threshold-range`);
+      const photoThresholdVal = document.getElementById(`photo-threshold-val`);
+      const photoPreviewCanvas = document.getElementById(`photo-preview-canvas`);
+      const photoPlaceholderText = document.getElementById(`photo-placeholder-text`);
+      const btnApplyPhoto = document.getElementById(`btn-apply-photo`);
+      const statusToast = document.getElementById(`status-toast`);
+
+      // Offscreen helper canvases
+      const baseSnapshotCanvas = document.createElement(`canvas`);
+      baseSnapshotCanvas.width = CANVAS_W;
+      baseSnapshotCanvas.height = CANVAS_H;
+      const baseSnapshotCtx = baseSnapshotCanvas.getContext(`2d`);
+
+      const liveStrokeCanvas = document.createElement(`canvas`);
+      liveStrokeCanvas.width = CANVAS_W;
+      liveStrokeCanvas.height = CANVAS_H;
+      const liveStrokeCtx = liveStrokeCanvas.getContext(`2d`);
+
+      const regionMaskCanvas = document.createElement(`canvas`);
+      regionMaskCanvas.width = CANVAS_W;
+      regionMaskCanvas.height = CANVAS_H;
+      const regionMaskCtx = regionMaskCanvas.getContext(`2d`);
+
+      const maskedTempCanvas = document.createElement(`canvas`);
+      maskedTempCanvas.width = CANVAS_W;
+      maskedTempCanvas.height = CANVAS_H;
+      const maskedTempCtx = maskedTempCanvas.getContext(`2d`);
+
+      // App State
+      const state = {
+        tool: `brush`,
+        paletteMode: `basic`,
+        color: `#ff3b5c`,
+        fleck: `#ffffff`,
+        isPearl: false,
+        size: 26,
+        stampKind: `heart`,
+        boundaryGuard: true,
+        soundOn: true,
+        currentTemplateId: `fairy_mushroom`,
+        hasLineart: false,
+        works: {}, // templateId -> Array of compact drawing commands
+        templateStatus: {} // templateId -> 'loaded' | 'missing' | 'loading'
+      };
+
+      const pearlPatternCache = new Map();
+      let undoStack = [];
+      let isDrawing = false;
+      let activePointerId = null;
+      let strokePoints = [];
+      let currentMaskSeed = null;
+      let hasMaskForStroke = false;
+      let currentAngle;
+      let audioCtx = null;
+      let toastTimer = null;
+      let saveDebounceTimer = null;
+      let loadedPhotoImg = null;
+      let processedPhotoImageData = null;
+      let holdTimerId = null;
+      let holdStartTime = 0;
+
+      // ---------- Audio Feedback ----------
+      function getAudio() {
+        if (!state.soundOn) return null;
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === `suspended`) {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, dur, type, vol) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || `sine`;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(vol || 0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.12));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + (dur || 0.12));
+        } catch (err) {
+          // Ignore audio block
+        }
+      }
+
+      function playPopChord() {
+        playTone(523.25, 0.1, `sine`, 0.07);
+        setTimeout(function () { playTone(659.25, 0.12, `triangle`, 0.07); }, 45);
+      }
+
+      function playStampSound() {
+        playTone(698.46, 0.09, `triangle`, 0.08);
+        setTimeout(function () { playTone(880, 0.14, `sine`, 0.08); }, 55);
+      }
+
+      function playSaveFanfare() {
+        playTone(523.25, 0.12, `triangle`, 0.09);
+        setTimeout(function () { playTone(659.25, 0.12, `triangle`, 0.09); }, 90);
+        setTimeout(function () { playTone(783.99, 0.22, `sine`, 0.1); }, 180);
+      }
+
+      function showToast(msg) {
+        if (!statusToast) return;
+        statusToast.textContent = msg;
+        statusToast.classList.add(`visible`);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          statusToast.classList.remove(`visible`);
+        }, 2600);
+      }
+
+      // ---------- Pearl / Glitter Pattern Generator ----------
+      function hexToRgb(hex) {
+        const clean = hex.replace(`#`, ``);
+        const num = parseInt(clean, 16);
+        return {
+          r: (num >> 16) & 255,
+          g: (num >> 8) & 255,
+          b: num & 255
+        };
+      }
+
+      function getPearlPattern(targetCtx, hex, fleckHex) {
+        const key = `${hex}_${fleckHex || `#ffffff`}`;
+        if (!pearlPatternCache.has(key)) {
+          const tile = document.createElement(`canvas`);
+          tile.width = 96;
+          tile.height = 96;
+          const tctx = tile.getContext(`2d`);
+
+          // Rich base coat
+          tctx.fillStyle = hex;
+          tctx.fillRect(0, 0, 96, 96);
+
+          // Soft pearlescent sheen bands
+          const grad = tctx.createLinearGradient(0, 0, 96, 96);
+          grad.addColorStop(0, `rgba(255, 255, 255, 0.22)`);
+          grad.addColorStop(0.5, `rgba(255, 255, 255, 0.02)`);
+          grad.addColorStop(1, `rgba(255, 255, 255, 0.18)`);
+          tctx.fillStyle = grad;
+          tctx.fillRect(0, 0, 96, 96);
+
+          // Deterministic sparkle micro-dots & 4-point stars
+          let seed = 42;
+          function rand() {
+            seed = (seed * 1664525 + 1013904223) % 4294967296;
+            return seed / 4294967296;
+          }
+
+          for (let i = 0; i < 65; i++) {
+            const sx = rand() * 96;
+            const sy = rand() * 96;
+            const sr = 0.8 + rand() * 1.9;
+            tctx.fillStyle = i % 3 === 0 ? `#ffffff` : (fleckHex || `#fef08a`);
+            tctx.globalAlpha = 0.45 + rand() * 0.55;
+            tctx.beginPath();
+            tctx.arc(sx, sy, sr, 0, Math.PI * 2);
+            tctx.fill();
+          }
+
+          for (let j = 0; j < 10; j++) {
+            const gx = 8 + rand() * 80;
+            const gy = 8 + rand() * 80;
+            const r = 3 + rand() * 3.5;
+            tctx.fillStyle = `#ffffff`;
+            tctx.globalAlpha = 0.88;
+            tctx.beginPath();
+            tctx.moveTo(gx, gy - r);
+            tctx.quadraticCurveTo(gx, gy, gx + r, gy);
+            tctx.quadraticCurveTo(gx, gy, gx, gy + r);
+            tctx.quadraticCurveTo(gx, gy, gx - r, gy);
+            tctx.quadraticCurveTo(gx, gy, gx, gy - r);
+            tctx.fill();
+          }
+          tctx.globalAlpha = 1;
+          pearlPatternCache.set(key, tile);
+        }
+        return targetCtx.createPattern(pearlPatternCache.get(key), `repeat`);
+      }
+
+      function drawSparkleParticles(ctx, x, y, radius, fleckHex) {
+        const count = 4;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = ((Math.random() + Math.random()) / 2) * radius * 0.85;
+          const px = x + Math.cos(angle) * dist;
+          const py = y + Math.sin(angle) * dist;
+          const size = 1.2 + Math.random() * 2.4;
+          ctx.save();
+          ctx.fillStyle = i % 2 === 0 ? `#ffffff` : (fleckHex || `#fef08a`);
+          ctx.globalAlpha = 0.75 + Math.random() * 0.25;
+          ctx.beginPath();
+          if (i === 0) {
+            ctx.moveTo(px, py - size * 1.5);
+            ctx.quadraticCurveTo(px, py, px + size * 1.5, py);
+            ctx.quadraticCurveTo(px, py, px, py + size * 1.5);
+            ctx.quadraticCurveTo(px, py, px - size * 1.5, py);
+            ctx.quadraticCurveTo(px, py, px, py - size * 1.5);
+          } else {
+            ctx.arc(px, py, size, 0, Math.PI * 2);
+          }
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // ---------- Boundary Mask (for Soft Resistance Guard) ----------
+      function buildRegionMask(seedX, seedY) {
+        if (!lineartCtx || !state.hasLineart) return false;
+
+        const lineData = lineartCtx.getImageData(0, 0, CANVAS_W, CANVAS_H).data;
+        let sx = Math.max(0, Math.min(CANVAS_W - 1, Math.round(seedX)));
+        let sy = Math.max(0, Math.min(CANVAS_H - 1, Math.round(seedY)));
+
+        function isWall(idx4) {
+          return lineData[idx4 + 3] > 95;
+        }
+
+        // If finger landed directly on black line, search tiny 7px neighborhood
+        if (isWall((sy * CANVAS_W + sx) * 4)) {
+          let found = false;
+          for (let r = 1; r <= 7 && !found; r++) {
+            for (let dy = -r; dy <= r && !found; dy++) {
+              for (let dx = -r; dx <= r && !found; dx++) {
+                const nx = sx + dx;
+                const ny = sy + dy;
+                if (nx >= 0 && nx < CANVAS_W && ny >= 0 && ny < CANVAS_H) {
+                  if (!isWall((ny * CANVAS_W + nx) * 4)) {
+                    sx = nx;
+                    sy = ny;
+                    found = true;
+                  }
+                }
+              }
+            }
+          }
+          if (!found) return false;
+        }
+
+        const total = CANVAS_W * CANVAS_H;
+        const visited = new Uint8Array(total);
+        const stack = [sx, sy];
+
+        while (stack.length > 0) {
+          const y = stack.pop();
+          const x = stack.pop();
+          let lx = x;
+          while (lx >= 0 && !visited[y * CANVAS_W + lx] && !isWall((y * CANVAS_W + lx) * 4)) {
+            lx--;
+          }
+          lx++;
+          let spanAbove = false;
+          let spanBelow = false;
+
+          while (lx < CANVAS_W && !visited[y * CANVAS_W + lx] && !isWall((y * CANVAS_W + lx) * 4)) {
+            visited[y * CANVAS_W + lx] = 1;
+            if (y > 0) {
+              const upWall = visited[(y - 1) * CANVAS_W + lx] || isWall(((y - 1) * CANVAS_W + lx) * 4);
+              if (!spanAbove && !upWall) {
+                stack.push(lx, y - 1);
+                spanAbove = true;
+              } else if (spanAbove && upWall) {
+                spanAbove = false;
+              }
+            }
+            if (y < CANVAS_H - 1) {
+              const dnWall = visited[(y + 1) * CANVAS_W + lx] || isWall(((y + 1) * CANVAS_W + lx) * 4);
+              if (!spanBelow && !dnWall) {
+                stack.push(lx, y + 1);
+                spanBelow = true;
+              } else if (spanBelow && dnWall) {
+                spanBelow = false;
+              }
+            }
+            lx++;
+          }
+        }
+
+        // Write mask image: 100% alpha inside region (+1px anti-aliased edge), ~7% soft resistance outside
+        const maskImg = regionMaskCtx.createImageData(CANVAS_W, CANVAS_H);
+        const md = maskImg.data;
+        for (let y = 0; y < CANVAS_H; y++) {
+          const row = y * CANVAS_W;
+          for (let x = 0; x < CANVAS_W; x++) {
+            const p = row + x;
+            const i4 = p * 4;
+            md[i4] = 255;
+            md[i4 + 1] = 255;
+            md[i4 + 2] = 255;
+            if (visited[p]) {
+              md[i4 + 3] = 255;
+            } else {
+              const nearInside =
+                (x > 0 && visited[p - 1]) ||
+                (x < CANVAS_W - 1 && visited[p + 1]) ||
+                (y > 0 && visited[p - CANVAS_W]) ||
+                (y < CANVAS_H - 1 && visited[p + CANVAS_W]);
+              md[i4 + 3] = nearInside ? 245 : 16;
+            }
+          }
+        }
+        regionMaskCtx.putImageData(maskImg, 0, 0);
+        return true;
+      }
+
+      // ---------- Scanline Flood Fill (with 1px edge dilation) ----------
+      function performFloodFill(startX, startY, fillHex, isPearl, fleckHex) {
+        if (!paintCtx || !lineartCtx) return false;
+        const sx = Math.max(0, Math.min(CANVAS_W - 1, Math.round(startX)));
+        const sy = Math.max(0, Math.min(CANVAS_H - 1, Math.round(startY)));
+
+        const lineData = lineartCtx.getImageData(0, 0, CANVAS_W, CANVAS_H).data;
+        const paintImg = paintCtx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+        const pd = paintImg.data;
+
+        const seedIdx = (sy * CANVAS_W + sx) * 4;
+        if (state.hasLineart && lineData[seedIdx + 3] > 110) {
+          return false; // Tapped directly on a black outline
+        }
+
+        const targetR = pd[seedIdx];
+        const targetG = pd[seedIdx + 1];
+        const targetB = pd[seedIdx + 2];
+        const targetA = pd[seedIdx + 3];
+
+        const rgb = hexToRgb(fillHex);
+        // Avoid redundant no-op fill if solid color is already almost identical
+        if (!isPearl && targetA > 240 &&
+            Math.abs(targetR - rgb.r) < 8 &&
+            Math.abs(targetG - rgb.g) < 8 &&
+            Math.abs(targetB - rgb.b) < 8) {
+          return false;
+        }
+
+        const tol = 38;
+        const total = CANVAS_W * CANVAS_H;
+        const visited = new Uint8Array(total);
+        const stack = [sx, sy];
+
+        function canFill(idx4, pIdx) {
+          if (visited[pIdx]) return false;
+          if (state.hasLineart && lineData[idx4 + 3] > 95) return false;
+          if (targetA < 20) {
+            return pd[idx4 + 3] < 45;
+          }
+          const dr = pd[idx4] - targetR;
+          const dg = pd[idx4 + 1] - targetG;
+          const db = pd[idx4 + 2] - targetB;
+          const da = pd[idx4 + 3] - targetA;
+          return (dr * dr + dg * dg + db * db + da * da) <= (tol * tol * 3);
+        }
+
+        while (stack.length > 0) {
+          const y = stack.pop();
+          const x = stack.pop();
+          let lx = x;
+          while (lx >= 0 && canFill((y * CANVAS_W + lx) * 4, y * CANVAS_W + lx)) {
+            lx--;
+          }
+          lx++;
+          let spanAbove = false;
+          let spanBelow = false;
+
+          while (lx < CANVAS_W) {
+            const p = y * CANVAS_W + lx;
+            const i4 = p * 4;
+            if (!canFill(i4, p)) break;
+            visited[p] = 1;
+
+            if (y > 0) {
+              const upOk = canFill(((y - 1) * CANVAS_W + lx) * 4, (y - 1) * CANVAS_W + lx);
+              if (!spanAbove && upOk) {
+                stack.push(lx, y - 1);
+                spanAbove = true;
+              } else if (spanAbove && !upOk) {
+                spanAbove = false;
+              }
+            }
+            if (y < CANVAS_H - 1) {
+              const dnOk = canFill(((y + 1) * CANVAS_W + lx) * 4, (y + 1) * CANVAS_W + lx);
+              if (!spanBelow && dnOk) {
+                stack.push(lx, y + 1);
+                spanBelow = true;
+              } else if (spanBelow && !dnOk) {
+                spanBelow = false;
+              }
+            }
+            lx++;
+          }
+        }
+
+        // 1px boundary dilation to eliminate white halos along anti-aliased lineart
+        const fillMask = new Uint8Array(visited);
+        for (let y = 1; y < CANVAS_H - 1; y++) {
+          const row = y * CANVAS_W;
+          for (let x = 1; x < CANVAS_W - 1; x++) {
+            const p = row + x;
+            if (!visited[p]) {
+              if (visited[p - 1] || visited[p + 1] || visited[p - CANVAS_W] || visited[p + CANVAS_W]) {
+                fillMask[p] = 1;
+              }
+            }
+          }
+        }
+
+        if (!isPearl) {
+          for (let p = 0; p < total; p++) {
+            if (fillMask[p]) {
+              const i4 = p * 4;
+              pd[i4] = rgb.r;
+              pd[i4 + 1] = rgb.g;
+              pd[i4 + 2] = rgb.b;
+              pd[i4 + 3] = 255;
+            }
+          }
+          paintCtx.putImageData(paintImg, 0, 0);
+        } else {
+          // Composite pearl/glitter pattern clipped strictly to fillMask
+          const maskImg = maskedTempCtx.createImageData(CANVAS_W, CANVAS_H);
+          const md = maskImg.data;
+          for (let p = 0; p < total; p++) {
+            if (fillMask[p]) {
+              const i4 = p * 4;
+              md[i4] = 255;
+              md[i4 + 1] = 255;
+              md[i4 + 2] = 255;
+              md[i4 + 3] = 255;
+            }
+          }
+          maskedTempCtx.putImageData(maskImg, 0, 0);
+          maskedTempCtx.save();
+          maskedTempCtx.globalCompositeOperation = `source-in`;
+          maskedTempCtx.fillStyle = getPearlPattern(maskedTempCtx, fillHex, fleckHex);
+          maskedTempCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+          maskedTempCtx.restore();
+          paintCtx.drawImage(maskedTempCanvas, 0, 0);
+        }
+        return true;
+      }
+
+      // ---------- Stamp Drawing ----------
+      function drawStampShape(ctx, kind, cx, cy, size, color, isPearl, fleckHex) {
+        const r = size * 1.15;
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Soft white sticker border behind stamp
+        ctx.lineJoin = `round`;
+        ctx.lineCap = `round`;
+        ctx.fillStyle = isPearl ? getPearlPattern(ctx, color, fleckHex) : color;
+        ctx.strokeStyle = `#ffffff`;
+        ctx.lineWidth = Math.max(4, size * 0.18);
+
+        ctx.beginPath();
+        if (kind === `heart`) {
+          const s = r * 0.95;
+          ctx.moveTo(0, s * 0.35);
+          ctx.bezierCurveTo(-s * 0.1, -s * 0.35, -s * 1.15, -s * 0.2, -s * 0.95, s * 0.45);
+          ctx.bezierCurveTo(-s * 0.75, s * 0.95, 0, s * 1.25, 0, s * 1.25);
+          ctx.bezierCurveTo(0, s * 1.25, s * 0.75, s * 0.95, s * 0.95, s * 0.45);
+          ctx.bezierCurveTo(s * 1.15, -s * 0.2, s * 0.1, -s * 0.35, 0, s * 0.35);
+          ctx.closePath();
+          ctx.translate(0, -s * 0.45);
+        } else if (kind === `star`) {
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.46;
+            const ang = (Math.PI / 5) * i - Math.PI / 2;
+            const px = Math.cos(ang) * rad;
+            const py = Math.sin(ang) * rad;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        } else if (kind === `flower`) {
+          for (let i = 0; i < 6; i++) {
+            const ang = (Math.PI * 2 / 6) * i;
+            const px = Math.cos(ang) * (r * 0.55);
+            const py = Math.sin(ang) * (r * 0.55);
+            ctx.moveTo(px + r * 0.42, py);
+            ctx.arc(px, py, r * 0.42, 0, Math.PI * 2);
+          }
+        } else if (kind === `sparkle`) {
+          ctx.moveTo(0, -r * 1.1);
+          ctx.quadraticCurveTo(0, 0, r * 1.1, 0);
+          ctx.quadraticCurveTo(0, 0, 0, r * 1.1);
+          ctx.quadraticCurveTo(0, 0, -r * 1.1, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -r * 1.1);
+          ctx.closePath();
+        } else if (kind === `crown`) {
+          ctx.moveTo(-r * 0.9, r * 0.55);
+          ctx.lineTo(-r, -r * 0.45);
+          ctx.lineTo(-r * 0.4, r * 0.05);
+          ctx.lineTo(0, -r * 0.7);
+          ctx.lineTo(r * 0.4, r * 0.05);
+          ctx.lineTo(r, -r * 0.45);
+          ctx.lineTo(r * 0.9, r * 0.55);
+          ctx.closePath();
+        } else if (kind === `butterfly`) {
+          ctx.moveTo(0, -r * 0.15);
+          ctx.bezierCurveTo(-r * 1.1, -r * 1.05, -r * 1.2, r * 0.25, -r * 0.25, r * 0.15);
+          ctx.bezierCurveTo(-r * 0.95, r * 0.4, -r * 0.75, r * 1.05, 0, r * 0.55);
+          ctx.bezierCurveTo(r * 0.75, r * 1.05, r * 0.95, r * 0.4, r * 0.25, r * 0.15);
+          ctx.bezierCurveTo(r * 1.2, r * 0.25, r * 1.1, -r * 1.05, 0, -r * 0.15);
+          ctx.closePath();
+        }
+
+        ctx.stroke();
+        ctx.fill();
+
+        if (kind === `flower`) {
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2);
+          ctx.fillStyle = `#ffd426`;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // ---------- Brush Drawing (Smooth + Pearl Particles) ----------
+      function strokeSegment(ctx, pts, color, width, isErase, isPearl, fleckHex) {
+        if (!pts || pts.length === 0) return;
+        ctx.save();
+        ctx.lineCap = `round`;
+        ctx.lineJoin = `round`;
+        ctx.lineWidth = width;
+
+        if (isErase) {
+          ctx.globalCompositeOperation = `destination-out`;
+          ctx.strokeStyle = `#000000`;
+          ctx.fillStyle = `#000000`;
+        } else if (isPearl) {
+          const pat = getPearlPattern(ctx, color, fleckHex);
+          ctx.strokeStyle = pat;
+          ctx.fillStyle = pat;
+        } else {
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+        }
+
+        if (pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(pts[0][0], pts[0][1], width / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+            const my = (pts[i][1] + pts[i + 1][1]) / 2;
+            ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+          }
+          const last = pts[pts.length - 1];
+          ctx.lineTo(last[0], last[1]);
+          ctx.stroke();
+        }
+
+        if (isPearl && !isErase) {
+          for (let i = 0; i < pts.length; i += 2) {
+            drawSparkleParticles(ctx, pts[i][0], pts[i][1], width * 0.55, fleckHex);
+          }
+        }
+        ctx.restore();
+      }
+
+      // ---------- Undo Stack ----------
+      function pushUndo() {
+        if (!paintCtx) return;
+        const snap = paintCtx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+        undoStack.push(snap);
+        if (undoStack.length > MAX_UNDO) {
+          undoStack.shift();
+        }
+        updateUndoButton();
+      }
+
+      function updateUndoButton() {
+        if (!btnUndo || !undoLabel) return;
+        btnUndo.disabled = undoStack.length === 0;
+        undoLabel.textContent = undoStack.length > 0 ? `되돌리기 (${undoStack.length})` : `되돌리기`;
+      }
+
+      function handleUndo() {
+        if (!paintCtx || undoStack.length === 0) return;
+        const prev = undoStack.pop();
+        paintCtx.putImageData(prev, 0, 0);
+
+        const cmds = state.works[state.currentTemplateId];
+        if (Array.isArray(cmds) && cmds.length > 0) {
+          cmds.pop();
+        }
+        updateUndoButton();
+        playTone(392, 0.1, `sine`, 0.06);
+        schedulePersistState();
+      }
+
+      // ---------- Pointer Coordinate Helper ----------
+      function getCanvasPoint(evt) {
+        if (!paintCanvas) return [0, 0];
+        const rect = paintCanvas.getBoundingClientRect();
+        const scaleX = CANVAS_W / rect.width;
+        const scaleY = CANVAS_H / rect.height;
+        const x = (evt.clientX - rect.left) * scaleX;
+        const y = (evt.clientY - rect.top) * scaleY;
+        return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+      }
+
+      // ---------- Canvas Pointer Handlers ----------
+      function onCanvasPointerDown(evt) {
+        if (!paintCtx || !paintCanvas) return;
+        if (isDrawing) return;
+        evt.preventDefault();
+
+        const pt = getCanvasPoint(evt);
+
+        if (state.tool === `fill`) {
+          pushUndo();
+          const filled = performFloodFill(pt[0], pt[1], state.color, state.isPearl, state.fleck);
+          if (filled) {
+            recordCommand({
+              t: `f`,
+              c: state.color,
+              g: state.isPearl ? 1 : 0,
+              fl: state.fleck,
+              x: Math.round(pt[0]),
+              y: Math.round(pt[1])
+            });
+            playPopChord();
+          } else {
+            undoStack.pop();
+            updateUndoButton();
+          }
+          return;
+        }
+
+        if (state.tool === `stamp`) {
+          pushUndo();
+          drawStampShape(paintCtx, state.stampKind, pt[0], pt[1], state.size, state.color, state.isPearl, state.fleck);
+          recordCommand({
+            t: `p`,
+            k: state.stampKind,
+            c: state.color,
+            g: state.isPearl ? 1 : 0,
+            fl: state.fleck,
+            s: state.size,
+            x: Math.round(pt[0]),
+            y: Math.round(pt[1])
+          });
+          playStampSound();
+          return;
+        }
+
+        // Brush or Eraser
+        isDrawing = true;
+        activePointerId = evt.pointerId;
+        try { paintCanvas.setPointerCapture(evt.pointerId); } catch (e) {}
+
+        pushUndo();
+        strokePoints = [pt];
+        currentAngle = undefined;
+
+        const isErase = state.tool === `eraser`;
+        let effectiveWidth = state.size;
+        if (evt.pointerType === `pen` && typeof evt.pressure === `number` && evt.pressure > 0) {
+          effectiveWidth = Math.max(8, state.size * (0.65 + evt.pressure * 0.55));
+        }
+
+        if (!isErase && state.boundaryGuard && state.hasLineart) {
+          hasMaskForStroke = buildRegionMask(pt[0], pt[1]);
+          currentMaskSeed = hasMaskForStroke ? [Math.round(pt[0]), Math.round(pt[1])] : null;
+        } else {
+          hasMaskForStroke = false;
+          currentMaskSeed = null;
+        }
+
+        if (hasMaskForStroke) {
+          baseSnapshotCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          baseSnapshotCtx.drawImage(paintCanvas, 0, 0);
+          liveStrokeCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          drawLiveMaskedStroke(effectiveWidth);
+        } else {
+          strokeSegment(paintCtx, [pt], state.color, effectiveWidth, isErase, state.isPearl, state.fleck);
+        }
+      }
+
+      function drawLiveMaskedStroke(width) {
+        if (!paintCtx) return;
+        liveStrokeCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        strokeSegment(liveStrokeCtx, strokePoints, state.color, width, false, state.isPearl, state.fleck);
+
+        maskedTempCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        maskedTempCtx.drawImage(liveStrokeCanvas, 0, 0);
+        maskedTempCtx.save();
+        maskedTempCtx.globalCompositeOperation = `destination-in`;
+        maskedTempCtx.drawImage(regionMaskCanvas, 0, 0);
+        maskedTempCtx.restore();
+
+        paintCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        paintCtx.drawImage(baseSnapshotCanvas, 0, 0);
+        paintCtx.drawImage(maskedTempCanvas, 0, 0);
+      }
+
+      function onCanvasPointerMove(evt) {
+        if (!isDrawing || evt.pointerId !== activePointerId || !paintCtx) return;
+        evt.preventDefault();
+
+        const pt = getCanvasPoint(evt);
+        const last = strokePoints[strokePoints.length - 1];
+        const dx = pt[0] - last[0];
+        const dy = pt[1] - last[1];
+        if (dx * dx + dy * dy < 9) return; // Smooth 3px threshold
+
+        strokePoints.push(pt);
+        const isErase = state.tool === `eraser`;
+        let effectiveWidth = state.size;
+        if (evt.pointerType === `pen` && typeof evt.pressure === `number` && evt.pressure > 0) {
+          effectiveWidth = Math.max(8, state.size * (0.65 + evt.pressure * 0.55));
+        }
+
+        if (hasMaskForStroke) {
+          drawLiveMaskedStroke(effectiveWidth);
+        } else {
+          const slice = strokePoints.slice(-3);
+          strokeSegment(paintCtx, slice, state.color, effectiveWidth, isErase, state.isPearl, state.fleck);
+        }
+      }
+
+      function onCanvasPointerEnd(evt) {
+        if (!isDrawing || evt.pointerId !== activePointerId) return;
+        isDrawing = false;
+        activePointerId = null;
+
+        if (strokePoints.length > 0) {
+          // Downsample slightly for compact JSON persistence
+          const compactPts = [];
+          for (let i = 0; i < strokePoints.length; i++) {
+            const p = strokePoints[i];
+            if (i === 0 || i === strokePoints.length - 1) {
+              compactPts.push([Math.round(p[0]), Math.round(p[1])]);
+            } else {
+              const prev = compactPts[compactPts.length - 1];
+              const d2 = (p[0] - prev[0]) ** 2 + (p[1] - prev[1]) ** 2;
+              if (d2 >= 36) {
+                compactPts.push([Math.round(p[0]), Math.round(p[1])]);
+              }
+            }
+          }
+
+          if (state.tool === `eraser`) {
+            recordCommand({ t: `e`, w: state.size, p: compactPts });
+          } else {
+            recordCommand({
+              t: `s`,
+              c: state.color,
+              g: state.isPearl ? 1 : 0,
+              fl: state.fleck,
+              w: state.size,
+              p: compactPts,
+              m: currentMaskSeed
+            });
+          }
+        }
+        strokePoints = [];
+        hasMaskForStroke = false;
+        currentMaskSeed = null;
+      }
+
+      // ---------- Command Log & Replay (Auto-Save per Template) ----------
+      function recordCommand(cmd) {
+        const tid = state.currentTemplateId;
+        if (!Array.isArray(state.works[tid])) {
+          state.works[tid] = [];
+        }
+        state.works[tid].push(cmd);
+        // Keep payload well under 256 KiB limit
+        if (state.works[tid].length > 350) {
+          state.works[tid].shift();
+        }
+        schedulePersistState();
+      }
+
+      function replayTemplateCommands(tid) {
+        if (!paintCtx) return;
+        paintCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        const cmds = state.works[tid];
+        if (!Array.isArray(cmds) || cmds.length === 0) return;
+
+        for (let i = 0; i < cmds.length; i++) {
+          const cmd = cmds[i];
+          if (cmd.t === `f`) {
+            performFloodFill(cmd.x, cmd.y, cmd.c, !!cmd.g, cmd.fl);
+          } else if (cmd.t === `p`) {
+            drawStampShape(paintCtx, cmd.k, cmd.x, cmd.y, cmd.s, cmd.c, !!cmd.g, cmd.fl);
+          } else if (cmd.t === `e`) {
+            strokeSegment(paintCtx, cmd.p, `#000000`, cmd.w, true, false, null);
+          } else if (cmd.t === `s`) {
+            if (cmd.m && state.hasLineart && buildRegionMask(cmd.m[0], cmd.m[1])) {
+              baseSnapshotCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+              baseSnapshotCtx.drawImage(paintCanvas, 0, 0);
+              liveStrokeCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+              strokeSegment(liveStrokeCtx, cmd.p, cmd.c, cmd.w, false, !!cmd.g, cmd.fl);
+              maskedTempCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+              maskedTempCtx.drawImage(liveStrokeCanvas, 0, 0);
+              maskedTempCtx.save();
+              maskedTempCtx.globalCompositeOperation = `destination-in`;
+              maskedTempCtx.drawImage(regionMaskCanvas, 0, 0);
+              maskedTempCtx.restore();
+              paintCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+              paintCtx.drawImage(baseSnapshotCanvas, 0, 0);
+              paintCtx.drawImage(maskedTempCanvas, 0, 0);
+            } else {
+              strokeSegment(paintCtx, cmd.p, cmd.c, cmd.w, false, !!cmd.g, cmd.fl);
+            }
+          }
+        }
+      }
+
+      // ---------- NotebookAppApi State Persistence ----------
+      function schedulePersistState() {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = setTimeout(function () {
+          persistStateNow();
+        }, 350);
+      }
+
+      async function persistStateNow() {
+        if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) {
+          return;
+        }
+        try {
+          await window.notebookAppApi.setAppState({
+            currentTemplateId: state.currentTemplateId,
+            soundOn: state.soundOn,
+            boundaryGuard: state.boundaryGuard,
+            works: state.works
+          });
+        } catch (err) {
+          // Safe fallback if payload exceeds quota
+        }
+      }
+
+      async function restorePersistedState() {
+        if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) {
+          return;
+        }
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.soundOn === `boolean`) state.soundOn = saved.soundOn;
+            if (typeof saved.boundaryGuard === `boolean`) state.boundaryGuard = saved.boundaryGuard;
+            if (saved.works && typeof saved.works === `object`) {
+              state.works = saved.works;
+            }
+            if (typeof saved.currentTemplateId === `string`) {
+              const exists = TEMPLATES.some(function (t) { return t.id === saved.currentTemplateId; });
+              if (exists) state.currentTemplateId = saved.currentTemplateId;
+            }
+          }
+        } catch (err) {
+          // Ignore restore errors
+        }
+      }
+
+      // ---------- PNG Lineart Loader (White Background -> Transparent) ----------
+      function convertImageToTransparentLineart(img) {
+        if (!lineartCtx || !lineartCanvas) return;
+        lineartCanvas.classList.remove(`blend-multiply`);
+        lineartCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+        // Fit image preserving aspect ratio
+        const ratio = Math.min(CANVAS_W / img.naturalWidth, CANVAS_H / img.naturalHeight);
+        const dw = Math.round(img.naturalWidth * ratio);
+        const dh = Math.round(img.naturalHeight * ratio);
+        const dx = Math.round((CANVAS_W - dw) / 2);
+        const dy = Math.round((CANVAS_H - dh) / 2);
+
+        lineartCtx.drawImage(img, dx, dy, dw, dh);
+
+        try {
+          const imgData = lineartCtx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const origA = d[i + 3];
+            if (origA < 10) {
+              d[i + 3] = 0;
+              continue;
+            }
+            const luma = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            if (luma > 235) {
+              d[i + 3] = 0;
+            } else {
+              const inkAlpha = Math.min(255, Math.round((238 - luma) * 2.2));
+              d[i] = 32;
+              d[i + 1] = 20;
+              d[i + 2] = 36;
+              d[i + 3] = Math.round((origA / 255) * inkAlpha);
+            }
+          }
+          lineartCtx.putImageData(imgData, 0, 0);
+        } catch (err) {
+          // Graceful fallback if opened via local file:// without server
+          lineartCanvas.classList.add(`blend-multiply`);
+        }
+      }
+
+      function drawBuiltInPracticeLineart() {
+        if (!lineartCtx || !lineartCanvas) return;
+        lineartCanvas.classList.remove(`blend-multiply`);
+        lineartCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+        lineartCtx.save();
+        lineartCtx.strokeStyle = `#201424`;
+        lineartCtx.lineWidth = 8;
+        lineartCtx.lineCap = `round`;
+        lineartCtx.lineJoin = `round`;
+
+        // Friendly closed-path practice mushroom & rainbow scene
+        // Sky hill
+        lineartCtx.beginPath();
+        lineartCtx.moveTo(0, 720);
+        lineartCtx.quadraticCurveTo(360, 650, 640, 710);
+        lineartCtx.quadraticCurveTo(920, 760, 1200, 690);
+        lineartCtx.stroke();
+
+        // Mushroom stem (closed)
+        lineartCtx.beginPath();
+        lineartCtx.moveTo(510, 470);
+        lineartCtx.quadraticCurveTo(490, 630, 460, 710);
+        lineartCtx.quadraticCurveTo(600, 735, 740, 710);
+        lineartCtx.quadraticCurveTo(710, 630, 690, 470);
+        lineartCtx.closePath();
+        lineartCtx.stroke();
+
+        // Mushroom cap (closed)
+        lineartCtx.beginPath();
+        lineartCtx.moveTo(320, 470);
+        lineartCtx.bezierCurveTo(320, 210, 880, 210, 880, 470);
+        lineartCtx.quadraticCurveTo(600, 515, 320, 470);
+        lineartCtx.closePath();
+        lineartCtx.stroke();
+
+        // Mushroom spots (closed circles)
+        const spots = [
+          [460, 355, 42],
+          [620, 315, 48],
+          [745, 395, 34]
+        ];
+        spots.forEach(function (sp) {
+          lineartCtx.beginPath();
+          lineartCtx.arc(sp[0], sp[1], sp[2], 0, Math.PI * 2);
+          lineartCtx.closePath();
+          lineartCtx.stroke();
+        });
+
+        // Cute mushroom door (closed)
+        lineartCtx.beginPath();
+        lineartCtx.moveTo(555, 715);
+        lineartCtx.lineTo(555, 595);
+        lineartCtx.arc(600, 595, 45, Math.PI, 0, false);
+        lineartCtx.lineTo(645, 715);
+        lineartCtx.closePath();
+        lineartCtx.stroke();
+
+        // Sun (closed)
+        lineartCtx.beginPath();
+        lineartCtx.arc(170, 165, 62, 0, Math.PI * 2);
+        lineartCtx.closePath();
+        lineartCtx.stroke();
+
+        // Fluffy Cloud (closed)
+        lineartCtx.beginPath();
+        lineartCtx.moveTo(880, 200);
+        lineartCtx.arc(915, 165, 45, Math.PI, Math.PI * 1.9, false);
+        lineartCtx.arc(985, 150, 52, Math.PI * 1.15, Math.PI * 1.95, false);
+        lineartCtx.arc(1055, 175, 42, Math.PI * 1.3, 0.25, false);
+        lineartCtx.quadraticCurveTo(960, 225, 880, 200);
+        lineartCtx.closePath();
+        lineartCtx.stroke();
+
+        // Cute Flower on left
+        const fx = 230;
+        const fy = 620;
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI * 2 / 6) * i;
+          lineartCtx.beginPath();
+          lineartCtx.arc(fx + Math.cos(ang) * 42, fy + Math.sin(ang) * 42, 26, 0, Math.PI * 2);
+          lineartCtx.closePath();
+          lineartCtx.stroke();
+        }
+        lineartCtx.beginPath();
+        lineartCtx.arc(fx, fy, 26, 0, Math.PI * 2);
+        lineartCtx.closePath();
+        lineartCtx.stroke();
+
+        lineartCtx.restore();
+      }
+
+      function loadTemplate(tid) {
+        const tpl = TEMPLATES.find(function (t) { return t.id === tid; }) || TEMPLATES[0];
+        state.currentTemplateId = tpl.id;
+        if (currentTemplateLabel) currentTemplateLabel.textContent = tpl.name;
+        undoStack = [];
+        updateUndoButton();
+
+        if (fallbackBanner) fallbackBanner.hidden = true;
+
+        if (!tpl.file) {
+          // Blank canvas
+          state.hasLineart = false;
+          if (lineartCtx) lineartCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          replayTemplateCommands(tpl.id);
+          updateGuardUI();
+          schedulePersistState();
+          return;
+        }
+
+        const img = new Image();
+        img.onload = function () {
+          if (state.currentTemplateId !== tpl.id) return;
+          state.templateStatus[tpl.id] = `loaded`;
+          state.hasLineart = true;
+          convertImageToTransparentLineart(img);
+          replayTemplateCommands(tpl.id);
+          updateGuardUI();
+          schedulePersistState();
+        };
+        img.onerror = function () {
+          if (state.currentTemplateId !== tpl.id) return;
+          state.templateStatus[tpl.id] = `missing`;
+          state.hasLineart = false;
+          if (lineartCtx) lineartCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          replayTemplateCommands(tpl.id);
+          updateGuardUI();
+          if (fallbackText) {
+            fallbackText.innerHTML = `현재 미리보기 환경이라 <strong>${tpl.file}</strong> 파일을 찾지 못했어요. GitHub Pages 같은 폴더에 도안 PNG 10장을 올리면 바로 나타나며, 지금도 <strong>연습 도안·사진 도안·빈 도화지</strong>로 바로 색칠할 수 있어요!`;
+          }
+          if (fallbackBanner) fallbackBanner.hidden = false;
+        };
+        img.src = tpl.file;
+      }
+
+      // ---------- Photo to Lineart Processing ----------
+      function renderPhotoLineartPreview() {
+        if (!loadedPhotoImg || !photoPreviewCanvas) return;
+        const pctx = photoPreviewCanvas.getContext(`2d`, { willReadFrequently: true });
+        if (!pctx) return;
+
+        const w = photoPreviewCanvas.width;
+        const h = photoPreviewCanvas.height;
+        pctx.fillStyle = `#ffffff`;
+        pctx.fillRect(0, 0, w, h);
+
+        const ratio = Math.min(w / loadedPhotoImg.naturalWidth, h / loadedPhotoImg.naturalHeight);
+        const dw = Math.round(loadedPhotoImg.naturalWidth * ratio);
+        const dh = Math.round(loadedPhotoImg.naturalHeight * ratio);
+        const dx = Math.round((w - dw) / 2);
+        const dy = Math.round((h - dh) / 2);
+        pctx.drawImage(loadedPhotoImg, dx, dy, dw, dh);
+
+        const src = pctx.getImageData(0, 0, w, h);
+        const sd = src.data;
+        const gray = new Float32Array(w * h);
+
+        for (let i = 0; i < w * h; i++) {
+          const i4 = i * 4;
+          gray[i] = 0.299 * sd[i4] + 0.587 * sd[i4 + 1] + 0.114 * sd[i4 + 2];
+        }
+
+        const mode = photoModeSelect ? photoModeSelect.value : `clean`;
+        const sens = photoThresholdRange ? parseInt(photoThresholdRange.value, 10) : 55;
+        if (photoThresholdVal) photoThresholdVal.textContent = String(sens);
+
+        // Box blur noise reduction (2 passes for clean mode, 1 pass for sketch)
+        function boxBlur(buf, passes) {
+          let cur = new Float32Array(buf);
+          let next = new Float32Array(w * h);
+          for (let pass = 0; pass < passes; pass++) {
+            for (let y = 1; y < h - 1; y++) {
+              const r = y * w;
+              for (let x = 1; x < w - 1; x++) {
+                const idx = r + x;
+                next[idx] = (
+                  cur[idx - w - 1] + cur[idx - w] + cur[idx - w + 1] +
+                  cur[idx - 1] + cur[idx] + cur[idx + 1] +
+                  cur[idx + w - 1] + cur[idx + w] + cur[idx + w + 1]
+                ) / 9;
+              }
+            }
+            cur.set(next);
+          }
+          return cur;
+        }
+
+        const blurred = boxBlur(gray, mode === `clean` ? 2 : 1);
+        const edge = new Uint8Array(w * h);
+        const threshold = mode === `clean` ? (135 - sens) : (105 - sens * 0.85);
+
+        for (let y = 1; y < h - 1; y++) {
+          const r = y * w;
+          for (let x = 1; x < w - 1; x++) {
+            const idx = r + x;
+            const gx =
+              -blurred[idx - w - 1] + blurred[idx - w + 1] -
+              2 * blurred[idx - 1] + 2 * blurred[idx + 1] -
+              blurred[idx + w - 1] + blurred[idx + w + 1];
+            const gy =
+              -blurred[idx - w - 1] - 2 * blurred[idx - w] - blurred[idx - w + 1] +
+              blurred[idx + w - 1] + 2 * blurred[idx + w] + blurred[idx + w + 1];
+            const mag = Math.sqrt(gx * gx + gy * gy);
+            if (mag > threshold) {
+              edge[idx] = 1;
+            }
+          }
+        }
+
+        // Thicken lines slightly in 'clean' mode for easier kid coloring
+        const finalEdge = new Uint8Array(edge);
+        if (mode === `clean`) {
+          for (let y = 1; y < h - 1; y++) {
+            const r = y * w;
+            for (let x = 1; x < w - 1; x++) {
+              const idx = r + x;
+              if (edge[idx]) {
+                finalEdge[idx + 1] = 1;
+                finalEdge[idx + w] = 1;
+              }
+            }
+          }
+        }
+
+        const out = pctx.createImageData(w, h);
+        const od = out.data;
+        const transparentOut = pctx.createImageData(w, h);
+        const td = transparentOut.data;
+
+        for (let i = 0; i < w * h; i++) {
+          const i4 = i * 4;
+          if (finalEdge[i]) {
+            od[i4] = 32; od[i4 + 1] = 20; od[i4 + 2] = 36; od[i4 + 3] = 255;
+            td[i4] = 32; td[i4 + 1] = 20; td[i4 + 2] = 36; td[i4 + 3] = 255;
+          } else {
+            od[i4] = 255; od[i4 + 1] = 255; od[i4 + 2] = 255; od[i4 + 3] = 255;
+            td[i4] = 0; td[i4 + 1] = 0; td[i4 + 2] = 0; td[i4 + 3] = 0;
+          }
+        }
+        pctx.putImageData(out, 0, 0);
+        processedPhotoImageData = transparentOut;
+      }
+
+      function applyPhotoLineartToCanvas() {
+        if (!processedPhotoImageData || !lineartCtx || !paintCtx) return;
+        const temp = document.createElement(`canvas`);
+        temp.width = processedPhotoImageData.width;
+        temp.height = processedPhotoImageData.height;
+        const tctx = temp.getContext(`2d`);
+        tctx.putImageData(processedPhotoImageData, 0, 0);
+
+        state.currentTemplateId = `custom_photo`;
+        state.hasLineart = true;
+        if (currentTemplateLabel) currentTemplateLabel.textContent = `내 사진 도안`;
+        if (fallbackBanner) fallbackBanner.hidden = true;
+
+        lineartCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        lineartCtx.drawImage(temp, 0, 0, CANVAS_W, CANVAS_H);
+        paintCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        undoStack = [];
+        updateUndoButton();
+        updateGuardUI();
+
+        if (photoModal) photoModal.hidden = true;
+        playPopChord();
+        showToast(`멋진 나만의 사진 도안이 준비되었어요!`);
+      }
+
+      // ---------- Save Final PNG ----------
+      function saveArtworkPng() {
+        if (!paintCanvas || !lineartCanvas) return;
+        const exportCanvas = document.createElement(`canvas`);
+        exportCanvas.width = CANVAS_W;
+        exportCanvas.height = CANVAS_H;
+        const ectx = exportCanvas.getContext(`2d`);
+        ectx.fillStyle = `#ffffff`;
+        ectx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        ectx.drawImage(paintCanvas, 0, 0);
+        if (state.hasLineart) {
+          ectx.drawImage(lineartCanvas, 0, 0);
+        }
+
+        const dataUrl = exportCanvas.toDataURL(`image/png`);
+        const filename = `무지개그림_${state.currentTemplateId}_${Date.now()}.png`;
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          const base64 = dataUrl.split(`,`)[1];
+          window.notebookAppApi.triggerFileDownload({
+            content: base64,
+            contentType: `image/png`,
+            encoding: `base64`,
+            filename: filename
+          });
+        } else {
+          const link = document.createElement(`a`);
+          link.download = filename;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+
+        playSaveFanfare();
+        showToast(`예쁜 그림이 저장되었어요! 🎉`);
+      }
+
+      // ---------- UI Render & Event Wiring ----------
+      function renderSwatches() {
+        if (!swatchStrip) return;
+        swatchStrip.innerHTML = ``;
+        const list = state.paletteMode === `pearl` ? PEARL_COLORS : BASIC_COLORS;
+        const isPearlMode = state.paletteMode === `pearl`;
+
+        list.forEach(function (item, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `swatch-btn` + (isPearlMode ? ` is-pearl` : ``);
+          if (state.color === item.hex && state.isPearl === isPearlMode) {
+            btn.classList.add(`active`);
+          }
+          btn.style.backgroundColor = item.hex;
+          btn.setAttribute(`aria-label`, item.name);
+          btn.title = item.name;
+          btn.addEventListener(`click`, function () {
+            state.color = item.hex;
+            state.isPearl = isPearlMode;
+            state.fleck = item.fleck || `#ffffff`;
+            if (state.tool === `eraser`) {
+              selectTool(`brush`);
+            }
+            renderSwatches();
+            playTone(360 + idx * 18, 0.08, `sine`, 0.07);
+          });
+          swatchStrip.appendChild(btn);
+        });
+      }
+
+      function selectTool(toolName) {
+        state.tool = toolName;
+        const map = {
+          brush: toolBrush,
+          fill: toolFill,
+          stamp: toolStamp,
+          eraser: toolEraser
+        };
+        Object.keys(map).forEach(function (k) {
+          const el = map[k];
+          if (!el) return;
+          el.classList.remove(`active`, `active-grape`);
+          if (k === toolName) {
+            el.classList.add(k === `stamp` ? `active-grape` : `active`);
+          }
+        });
+
+        if (stampBar) {
+          stampBar.hidden = toolName !== `stamp`;
+        }
+        playTone(520, 0.07, `triangle`, 0.06);
+      }
+
+      function updateGuardUI() {
+        if (!btnBoundaryGuard || !guardStatusText) return;
+        btnBoundaryGuard.classList.toggle(`is-on`, state.boundaryGuard);
+        btnBoundaryGuard.setAttribute(`aria-pressed`, String(state.boundaryGuard));
+        guardStatusText.innerHTML = state.boundaryGuard ? `선 밖 보호<br>켜짐` : `선 밖 보호<br>꺼짐`;
+      }
+
+      function updateSoundUI() {
+        if (!btnSoundToggle || !soundToggleLabel) return;
+        btnSoundToggle.setAttribute(`aria-pressed`, String(state.soundOn));
+        soundToggleLabel.textContent = state.soundOn ? `🔊 소리 켜짐` : `🔇 소리 꺼짐`;
+      }
+
+      function renderTemplateModalGrid() {
+        if (!templateGrid) return;
+        templateGrid.innerHTML = ``;
+
+        TEMPLATES.forEach(function (tpl) {
+          const card = document.createElement(`button`);
+          card.type = `button`;
+          card.className = `template-card` + (state.currentTemplateId === tpl.id ? ` selected` : ``);
+
+          const thumb = document.createElement(`div`);
+          thumb.className = `template-thumb`;
+
+          if (tpl.file) {
+            const img = document.createElement(`img`);
+            img.alt = tpl.name;
+            img.src = tpl.file;
+            img.onerror = function () {
+              thumb.innerHTML = ``;
+              const fb = document.createElement(`div`);
+              fb.className = `template-thumb-fallback`;
+              fb.innerHTML = `<span style="font-size: 2rem;" aria-hidden="true">${tpl.icon}</span><span>${tpl.file}</span>`;
+              thumb.appendChild(fb);
+            };
+            thumb.appendChild(img);
+          } else {
+            thumb.innerHTML = `<span style="font-size: 2.5rem;" aria-hidden="true">${tpl.icon}</span>`;
+          }
+
+          const titleEl = document.createElement(`div`);
+          titleEl.className = `template-name`;
+          titleEl.textContent = `${tpl.icon} ${tpl.name}`;
+
+          const meta = document.createElement(`div`);
+          meta.className = `template-meta`;
+          const hasWork = Array.isArray(state.works[tpl.id]) && state.works[tpl.id].length > 0;
+          meta.innerHTML = `<span>${tpl.file ? `PNG 도안` : `자유 그리기`}</span>` +
+            (hasWork ? `<span class="badge-saved">그림 있음</span>` : ``);
+
+          card.appendChild(thumb);
+          card.appendChild(titleEl);
+          card.appendChild(meta);
+
+          card.addEventListener(`click`, function () {
+            if (templateModal) templateModal.hidden = true;
+            loadTemplate(tpl.id);
+            playPopChord();
+          });
+
+          templateGrid.appendChild(card);
+        });
+      }
+
+      // ---------- Hold-to-Clear Button ----------
+      function cancelHoldClear() {
+        if (holdTimerId) {
+          cancelAnimationFrame(holdTimerId);
+          holdTimerId = null;
+        }
+        if (btnHoldClear) btnHoldClear.classList.remove(`holding`);
+        if (holdClearProgress) holdClearProgress.style.width = `0%`;
+        if (holdClearLabel) holdClearLabel.textContent = `🗑️ 길게 눌러 지우기`;
+      }
+
+      function startHoldClear(evt) {
+        if (!btnHoldClear) return;
+        evt.preventDefault();
+        holdStartTime = performance.now();
+        btnHoldClear.classList.add(`holding`);
+        if (holdClearLabel) holdClearLabel.textContent = `계속 누르세요…`;
+
+        function step(now) {
+          const elapsed = now - holdStartTime;
+          const pct = Math.min(100, (elapsed / 1200) * 100);
+          if (holdClearProgress) holdClearProgress.style.width = `${pct}%`;
+
+          if (pct >= 100) {
+            cancelHoldClear();
+            pushUndo();
+            if (paintCtx) paintCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+            state.works[state.currentTemplateId] = [];
+            schedulePersistState();
+            playTone(330, 0.16, `sine`, 0.08);
+            showToast(`도화지를 깨끗하게 지웠어요! (실수했다면 되돌리기를 눌러보세요)`);
+            return;
+          }
+          holdTimerId = requestAnimationFrame(step);
+        }
+        holdTimerId = requestAnimationFrame(step);
+      }
+
+      // ---------- Initialization ----------
+      async function initApp() {
+        await restorePersistedState();
+
+        // Sync initial UI states
+        updateGuardUI();
+        updateSoundUI();
+        renderSwatches();
+
+        // Canvas events
+        if (paintCanvas) {
+          paintCanvas.addEventListener(`pointerdown`, onCanvasPointerDown);
+          paintCanvas.addEventListener(`pointermove`, onCanvasPointerMove);
+          paintCanvas.addEventListener(`pointerup`, onCanvasPointerEnd);
+          paintCanvas.addEventListener(`pointercancel`, onCanvasPointerEnd);
+        }
+
+        // Tool buttons
+        if (toolBrush) toolBrush.addEventListener(`click`, function () { selectTool(`brush`); });
+        if (toolFill) toolFill.addEventListener(`click`, function () { selectTool(`fill`); });
+        if (toolStamp) toolStamp.addEventListener(`click`, function () { selectTool(`stamp`); });
+        if (toolEraser) toolEraser.addEventListener(`click`, function () { selectTool(`eraser`); });
+        if (btnUndo) btnUndo.addEventListener(`click`, handleUndo);
+
+        if (btnBoundaryGuard) {
+          btnBoundaryGuard.addEventListener(`click`, function () {
+            state.boundaryGuard = !state.boundaryGuard;
+            updateGuardUI();
+            schedulePersistState();
+            playTone(state.boundaryGuard ? 660 : 440, 0.09, `sine`, 0.07);
+            showToast(state.boundaryGuard ? `선 밖 안 나가기 보호가 켜졌어요!` : `자유롭게 선 밖에도 그릴 수 있어요.`);
+          });
+        }
+
+        // Size buttons
+        document.querySelectorAll(`.size-dot-btn`).forEach(function (btn) {
+          btn.addEventListener(`click`, function () {
+            document.querySelectorAll(`.size-dot-btn`).forEach(function (b) { b.classList.remove(`active`); });
+            btn.classList.add(`active`);
+            state.size = parseInt(btn.dataset.size || `26`, 10);
+            playTone(480, 0.06, `triangle`, 0.05);
+          });
+        });
+
+        // Stamp chips
+        document.querySelectorAll(`.stamp-chip`).forEach(function (chip) {
+          chip.addEventListener(`click`, function () {
+            document.querySelectorAll(`.stamp-chip`).forEach(function (c) { c.classList.remove(`active`); });
+            chip.classList.add(`active`);
+            state.stampKind = chip.dataset.stamp || `heart`;
+            playStampSound();
+          });
+        });
+
+        // Palette tabs
+        if (tabBasicColors && tabPearlColors) {
+          tabBasicColors.addEventListener(`click`, function () {
+            state.paletteMode = `basic`;
+            state.isPearl = false;
+            state.color = BASIC_COLORS[0].hex;
+            tabBasicColors.classList.add(`active`);
+            tabBasicColors.setAttribute(`aria-selected`, `true`);
+            tabPearlColors.classList.remove(`active-pearl`);
+            tabPearlColors.setAttribute(`aria-selected`, `false`);
+            renderSwatches();
+            playTone(540, 0.08, `sine`, 0.07);
+          });
+
+          tabPearlColors.addEventListener(`click`, function () {
+            state.paletteMode = `pearl`;
+            state.isPearl = true;
+            state.color = PEARL_COLORS[0].hex;
+            state.fleck = PEARL_COLORS[0].fleck;
+            tabPearlColors.classList.add(`active-pearl`);
+            tabPearlColors.setAttribute(`aria-selected`, `true`);
+            tabBasicColors.classList.remove(`active`);
+            tabBasicColors.setAttribute(`aria-selected`, `false`);
+            renderSwatches();
+            playStampSound();
+          });
+        }
+
+        // Top actions
+        if (btnSoundToggle) {
+          btnSoundToggle.addEventListener(`click`, function () {
+            state.soundOn = !state.soundOn;
+            updateSoundUI();
+            schedulePersistState();
+            if (state.soundOn) playPopChord();
+          });
+        }
+
+        if (btnSavePng) {
+          btnSavePng.addEventListener(`click`, saveArtworkPng);
+        }
+
+        if (btnHoldClear) {
+          btnHoldClear.addEventListener(`pointerdown`, startHoldClear);
+          btnHoldClear.addEventListener(`pointerup`, cancelHoldClear);
+          btnHoldClear.addEventListener(`pointerleave`, cancelHoldClear);
+          btnHoldClear.addEventListener(`pointercancel`, cancelHoldClear);
+        }
+
+        // Fallback banner actions
+        if (btnFallbackPractice) {
+          btnFallbackPractice.addEventListener(`click`, function () {
+            state.hasLineart = true;
+            drawBuiltInPracticeLineart();
+            if (fallbackBanner) fallbackBanner.hidden = true;
+            updateGuardUI();
+            playPopChord();
+            showToast(`연습용 버섯 도안이 열렸어요! 붓이나 채우기로 색칠해 보세요.`);
+          });
+        }
+
+        if (btnFallbackPhoto) {
+          btnFallbackPhoto.addEventListener(`click`, function () {
+            if (photoModal) photoModal.hidden = false;
+          });
+        }
+
+        if (btnFallbackBlank) {
+          btnFallbackBlank.addEventListener(`click`, function () {
+            loadTemplate(`blank`);
+          });
+        }
+
+        // Template modal
+        if (btnOpenTemplates) {
+          btnOpenTemplates.addEventListener(`click`, function () {
+            renderTemplateModalGrid();
+            if (templateModal) templateModal.hidden = false;
+          });
+        }
+
+        if (btnCloseTemplates) {
+          btnCloseTemplates.addEventListener(`click`, function () {
+            if (templateModal) templateModal.hidden = true;
+          });
+        }
+
+        if (subtabTemplates && subtabSites && panelTemplates && panelSites) {
+          subtabTemplates.addEventListener(`click`, function () {
+            panelTemplates.hidden = false;
+            panelSites.hidden = true;
+            subtabTemplates.className = `btn btn-primary btn-compact`;
+            subtabSites.className = `btn btn-soft btn-compact`;
+          });
+          subtabSites.addEventListener(`click`, function () {
+            panelTemplates.hidden = true;
+            panelSites.hidden = false;
+            subtabSites.className = `btn btn-secondary btn-compact`;
+            subtabTemplates.className = `btn btn-soft btn-compact`;
+          });
+        }
+
+        // Photo modal
+        if (btnOpenPhoto) {
+          btnOpenPhoto.addEventListener(`click`, function () {
+            if (photoModal) photoModal.hidden = false;
+          });
+        }
+
+        if (btnClosePhoto) {
+          btnClosePhoto.addEventListener(`click`, function () {
+            if (photoModal) photoModal.hidden = true;
+          });
+        }
+
+        if (photoFileInput) {
+          photoFileInput.addEventListener(`change`, function (evt) {
+            const file = evt.target.files && evt.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = function () {
+              loadedPhotoImg = img;
+              if (photoPreviewCanvas) photoPreviewCanvas.hidden = false;
+              if (photoPlaceholderText) photoPlaceholderText.hidden = true;
+              if (btnApplyPhoto) btnApplyPhoto.disabled = false;
+              renderPhotoLineartPreview();
+              URL.revokeObjectURL(url);
+            };
+            img.src = url;
+          });
+        }
+
+        if (photoModeSelect) photoModeSelect.addEventListener(`change`, renderPhotoLineartPreview);
+        if (photoThresholdRange) photoThresholdRange.addEventListener(`input`, renderPhotoLineartPreview);
+        if (btnApplyPhoto) btnApplyPhoto.addEventListener(`click`, applyPhotoLineartToCanvas);
+
+        // Backdrop click closes modals
+        [templateModal, photoModal].forEach(function (modal) {
+          if (!modal) return;
+          modal.addEventListener(`click`, function (evt) {
+            if (evt.target === modal) modal.hidden = true;
+          });
+        });
+
+        // Load initial template
+        loadTemplate(state.currentTemplateId);
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>
