@@ -1,0 +1,74 @@
+const CACHE_NAME = 'yuha-sketchbook-v3.2';
+
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-180.png',
+  './icon-512.png',
+  './css/style.css',
+  './js/config.js',
+  './js/templates.js',
+  './js/storage.js',
+  './js/audio.js',
+  './js/pearl.js',
+  './js/effects.js',
+  './js/drawing.js',
+  './js/photo.js',
+  './js/app.js',
+  './coloring_fairy_mushroom.png',
+  './coloring_rainbow_unicorn.png',
+  './coloring_cat_baker.png',
+  './coloring_princess_castle.png',
+  './coloring_bunny_cake.png',
+  './coloring_butterfly_flowers.png',
+  './coloring_mermaid_princess.png',
+  './coloring_icecream_party.png',
+  './coloring_ballerina_princess.png',
+  './coloring_flower_princess.png',
+  './coloring_space_astronaut.png',
+  './coloring_cute_dinosaurs.png',
+  './coloring_ocean_whale.png',
+  './coloring_animal_train.png',
+  './coloring_carousel_pony.png',
+  './coloring_excavator_truck.png',
+  './coloring_fire_truck.png',
+  './coloring_police_car.png',
+  './coloring_helicopter.png',
+  './coloring_robot_friend.png',
+  './coloring_princess_carriage.png',
+  './coloring_puppy_picnic.png',
+  './coloring_unicorn_tea_party.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      const fetchPromise = fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || fetchPromise;
+    })
+  );
+});
