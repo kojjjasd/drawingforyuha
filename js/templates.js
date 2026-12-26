@@ -14,7 +14,10 @@
 
   const TEMPLATES = [
     { id: 'blank', name: '빈 도화지', file: null, category: 'blank' },
-    /* 공주·요정 & 귀여운 테마 */
+    /* 공주·요정 & 일본 애니 스타일 화려한 공주 */
+    { id: 'anime_star_princess', name: '별빛 마법 공주', file: 'coloring_anime_star_princess.png', category: 'princess' },
+    { id: 'anime_rose_princess', name: '장미 보석 공주', file: 'coloring_anime_rose_princess.png', category: 'princess' },
+    { id: 'anime_ice_princess', name: '눈꽃 수정 공주', file: 'coloring_anime_ice_princess.png', category: 'princess' },
     { id: 'fairy_mushroom', name: '요정 버섯집', file: 'coloring_fairy_mushroom.png', category: 'princess' },
     { id: 'princess_carriage', name: '신데렐라 호박마차', file: 'coloring_princess_carriage.png', category: 'princess' },
     { id: 'unicorn_tea_party', name: '마법 찻잔 파티', file: 'coloring_unicorn_tea_party.png', category: 'princess' },
@@ -30,7 +33,10 @@
     { id: 'robot_friend', name: '멋진 로봇 친구', file: 'coloring_robot_friend.png', category: 'vehicle' },
     { id: 'animal_train', name: '동물 친구 기차', file: 'coloring_animal_train.png', category: 'vehicle' },
     { id: 'space_astronaut', name: '우주 여행', file: 'coloring_space_astronaut.png', category: 'vehicle' },
-    /* 동물·공룡 */
+    /* 동물·공룡 (화려한 악세사리 동물 포함) */
+    { id: 'ribbon_bunny', name: '리본 공주 토끼', file: 'coloring_ribbon_bunny.png', category: 'animal' },
+    { id: 'crown_kitten', name: '보석 왕관 고양이', file: 'coloring_crown_kitten.png', category: 'animal' },
+    { id: 'jewel_unicorn', name: '보석 날개 유니콘', file: 'coloring_jewel_unicorn.png', category: 'animal' },
     { id: 'puppy_picnic', name: '강아지 소풍', file: 'coloring_puppy_picnic.png', category: 'animal' },
     { id: 'rainbow_unicorn', name: '무지개 유니콘', file: 'coloring_rainbow_unicorn.png', category: 'animal' },
     { id: 'cat_baker', name: '빵 굽는 고양이', file: 'coloring_cat_baker.png', category: 'animal' },

@@ -1,8 +1,8 @@
 # 유하의 스케치북 (Yuha's Sketchbook) — Antigravity 인수인계 및 개발 가이드
 
-> **최신 앱 버전:** `v3.2` (`index.html` + 모듈화 `css/`, `js/` + PWA `manifest.json`/`sw.js` + 도안 23종)  
+> **최신 앱 버전:** `v3.3` (`index.html` + 모듈화 `css/`, `js/` + PWA `manifest.json`/`sw.js` + 도안 29종)  
 > **대상 사용자:** 5세 아동 (아이패드 가로 모드 / Safari 웹 앱 기준)  
-> **배포 형태:** 외부 프레임워크·빌드 도구 없는 정적 HTML5 + CSS + Vanilla JS 모듈 + PNG 도안 23종 (GitHub Pages 호스팅)
+> **배포 형태:** 외부 프레임워크·빌드 도구 없는 정적 HTML5 + CSS + Vanilla JS 모듈 + PNG 도안 29종 (GitHub Pages 호스팅)
 
 ---
 

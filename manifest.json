@@ -1,7 +1,7 @@
 {
   "name": "유하의 스케치북",
   "short_name": "유하 스케치북",
-  "description": "아이패드용 색칠하기·그림그리기 스케치북 (도안 23종 + 자연스러운 펄·무지개 도구)",
+  "description": "아이패드용 색칠하기·그림그리기 스케치북 (도안 29종 + 자연스러운 펄·무지개 도구)",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "landscape",
