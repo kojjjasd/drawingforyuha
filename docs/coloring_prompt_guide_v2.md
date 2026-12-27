@@ -81,3 +81,21 @@ Clean pure white background, no shading, no grayscale, no sketchy lines, pure bl
   * `add 2-3 medium-sized simple accessories like flowers or stars`처럼 **개수와 크기를 지정**해서 소품을 조금씩 추가하세요.
 * **피해야 할 단어:**
   * `intricate`(복잡한), `detailed`(디테일한), `realistic`(사실적인), `sketch`(스케치풍), `hand-drawn pencil`(연필 손그림), `mandala`(만다라), `zentangle` 같은 단어는 선이 얇아지거나 끊어져 채우기 누수가 발생하므로 빼는 것이 좋습니다.
+
+---
+
+## 5. 유하 최애 스타일 가이드 (v3.3 확정 — 일본 애니메이션 감성 + 화려한 악세사리)
+
+실제 반응이 가장 좋았던 **일본 소녀만화·마법소녀 애니메이션 스타일 + 화려한 보석/리본 악세사리** 도안 생성 공식입니다. 앞으로 공주·동물 도안을 추가할 때 이 스타일을 기본값으로 사용합니다.
+
+### 핵심 포인트
+1. **일본 애니메이션 스타일:** 반짝이는 큰 눈(`big expressive sparkling anime eyes`), 부드러운 머리카락/털 실루엣(`smooth flowing hair`, 자잘한 잔선 금지).
+2. **화려하지만 채우기 쉬운 악세사리:** 보석 티아라·왕관(`ornate jeweled tiara`), 하트·다이아 보석 목걸이/귀걸이, 큰 리본, 물결 프릴 드레스(`large scalloped ruffles`), 별 마법봉, 떠다니는 다이아/수정 보석.
+3. **채우기 경계 보호 유지:** 화려하더라도 모든 보석·리본·프릴 칸을 **중대형 닫힌 면(`clean medium-large colorable shapes, completely closed unbroken lines`)**으로 유지하고, 명암·스크린톤·회색 선(`NO shading, NO grayscale, NO screentones`)을 배제합니다.
+
+### 바로 쓰는 영문 템플릿 (v3.3 기본형)
+```text
+Japanese shojo / magical-girl anime-style children's coloring book page, [주제: 공주 또는 토끼/고양이/유니콘] with big expressive sparkling anime eyes, wearing an ornate jeweled tiara, heart or diamond gem necklace, big ribbon bows, and a glamorous ruffled outfit, surrounded by floating crystal gems, hearts, and stars.
+Thick bold pure black outlines, completely closed unbroken lines, no gaps in outlines, clean medium-large colorable shapes for every gem, ribbon, and ruffle (avoid overly microscopic hair lines) so a 5-year-old can easily tap-fill each accessory.
+Clean pure white background, pure black and white vector-style line art, crisp sharp edges, NO shading, NO grayscale, NO screentones, NO gradients, NO sketchy lines, NO faint gray lines, NO text or watermark, high contrast, 4:3 landscape layout.
+```

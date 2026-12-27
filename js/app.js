@@ -107,7 +107,7 @@
   const draftsMap = new Map();
   let galleryItems = [];
   let activeModalView = 'templates';
-  let activeCategory = 'all';
+  let activeCategory = 'princess';
   let draftSaveTimer = null;
 
   /* Playful multi-tool encouragement tracking */
@@ -671,10 +671,14 @@
     if (!templateCategoryRow) return;
     templateCategoryRow.innerHTML = '';
     TEMPLATE_CATEGORIES.forEach((cat) => {
+      const count = cat.id === 'all'
+        ? TEMPLATES.length
+        : TEMPLATES.filter((t) => t.category === cat.id).length;
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'category-chip' + (activeCategory === cat.id ? ' active' : '');
-      btn.textContent = cat.label;
+      btn.innerHTML = `<span>${cat.label}</span><span class="cat-count">${count}</span>`;
       btn.addEventListener('click', () => {
         activeCategory = cat.id;
         Audio.playEffect('tool');
@@ -1182,6 +1186,10 @@
     btnOpenTemplates.addEventListener('click', async () => {
       Audio.playEffect('tool');
       await saveCurrentDraftImmediate();
+      const curTpl = TEMPLATES.find((t) => t.id === state.templateId);
+      if (curTpl && curTpl.category) {
+        activeCategory = curTpl.category;
+      }
       setModalView('templates');
       openModal(templateModal);
     });

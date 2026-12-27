@@ -4,36 +4,32 @@
   const YuhaApp = global.YuhaApp = global.YuhaApp || {};
 
   const TEMPLATE_CATEGORIES = [
-    { id: 'all', label: '✨ 전체' },
-    { id: 'princess', label: '👑 공주·요정' },
-    { id: 'vehicle', label: '🚜 중장비·탈것' },
+    { id: 'princess', label: '👑 공주' },
+    { id: 'fairy', label: '🧚 요정·인어' },
     { id: 'animal', label: '🐾 동물·공룡' },
     { id: 'fun', label: '🍰 간식·놀이' },
-    { id: 'blank', label: '📄 자유 그리기' }
+    { id: 'vehicle', label: '🚜 탈것·로봇' },
+    { id: 'blank', label: '📄 자유' },
+    { id: 'all', label: '✨ 전체' }
   ];
 
   const TEMPLATES = [
-    { id: 'blank', name: '빈 도화지', file: null, category: 'blank' },
-    /* 공주·요정 & 일본 애니 스타일 화려한 공주 */
+    /* 공주 (6종) */
     { id: 'anime_star_princess', name: '별빛 마법 공주', file: 'coloring_anime_star_princess.png', category: 'princess' },
     { id: 'anime_rose_princess', name: '장미 보석 공주', file: 'coloring_anime_rose_princess.png', category: 'princess' },
     { id: 'anime_ice_princess', name: '눈꽃 수정 공주', file: 'coloring_anime_ice_princess.png', category: 'princess' },
-    { id: 'fairy_mushroom', name: '요정 버섯집', file: 'coloring_fairy_mushroom.png', category: 'princess' },
     { id: 'princess_carriage', name: '신데렐라 호박마차', file: 'coloring_princess_carriage.png', category: 'princess' },
-    { id: 'unicorn_tea_party', name: '마법 찻잔 파티', file: 'coloring_unicorn_tea_party.png', category: 'princess' },
     { id: 'princess_castle', name: '공주 성', file: 'coloring_princess_castle.png', category: 'princess' },
-    { id: 'mermaid_princess', name: '인어공주', file: 'coloring_mermaid_princess.png', category: 'princess' },
-    { id: 'ballerina_princess', name: '발레리나 공주', file: 'coloring_ballerina_princess.png', category: 'princess' },
     { id: 'flower_princess', name: '꽃의 요정 공주', file: 'coloring_flower_princess.png', category: 'princess' },
-    /* 중장비·탈것·로봇 */
-    { id: 'excavator_truck', name: '포크레인과 덤프트럭', file: 'coloring_excavator_truck.png', category: 'vehicle' },
-    { id: 'fire_truck', name: '출동! 소방차', file: 'coloring_fire_truck.png', category: 'vehicle' },
-    { id: 'police_car', name: '출동! 경찰차', file: 'coloring_police_car.png', category: 'vehicle' },
-    { id: 'helicopter', name: '하늘의 헬리콥터', file: 'coloring_helicopter.png', category: 'vehicle' },
-    { id: 'robot_friend', name: '멋진 로봇 친구', file: 'coloring_robot_friend.png', category: 'vehicle' },
-    { id: 'animal_train', name: '동물 친구 기차', file: 'coloring_animal_train.png', category: 'vehicle' },
-    { id: 'space_astronaut', name: '우주 여행', file: 'coloring_space_astronaut.png', category: 'vehicle' },
-    /* 동물·공룡 (화려한 악세사리 동물 포함) */
+    /* 요정·인어·발레 (6종) */
+    { id: 'anime_mermaid', name: '보석 인어공주', file: 'coloring_anime_mermaid.png', category: 'fairy' },
+    { id: 'anime_ballerina', name: '리본 발레리나 공주', file: 'coloring_anime_ballerina.png', category: 'fairy' },
+    { id: 'anime_fairy', name: '꽃날개 보석 요정', file: 'coloring_anime_fairy.png', category: 'fairy' },
+    { id: 'fairy_mushroom', name: '요정 버섯집', file: 'coloring_fairy_mushroom.png', category: 'fairy' },
+    { id: 'mermaid_princess', name: '인어공주', file: 'coloring_mermaid_princess.png', category: 'fairy' },
+    { id: 'ballerina_princess', name: '발레리나 공주', file: 'coloring_ballerina_princess.png', category: 'fairy' },
+    /* 동물·공룡 (10종) */
+    { id: 'ribbon_puppy', name: '티아라 공주 강아지', file: 'coloring_ribbon_puppy.png', category: 'animal' },
     { id: 'ribbon_bunny', name: '리본 공주 토끼', file: 'coloring_ribbon_bunny.png', category: 'animal' },
     { id: 'crown_kitten', name: '보석 왕관 고양이', file: 'coloring_crown_kitten.png', category: 'animal' },
     { id: 'jewel_unicorn', name: '보석 날개 유니콘', file: 'coloring_jewel_unicorn.png', category: 'animal' },
@@ -43,10 +39,23 @@
     { id: 'butterfly_flowers', name: '나비와 꽃밭', file: 'coloring_butterfly_flowers.png', category: 'animal' },
     { id: 'cute_dinosaurs', name: '아기 공룡 친구들', file: 'coloring_cute_dinosaurs.png', category: 'animal' },
     { id: 'ocean_whale', name: '바다 속 고래', file: 'coloring_ocean_whale.png', category: 'animal' },
-    /* 간식·놀이 */
+    /* 간식·놀이 (6종) */
+    { id: 'princess_cake', name: '보석 공주 케이크', file: 'coloring_princess_cake.png', category: 'fun' },
+    { id: 'crown_parfait', name: '반짝이 왕관 파르페', file: 'coloring_crown_parfait.png', category: 'fun' },
+    { id: 'unicorn_tea_party', name: '마법 찻잔 파티', file: 'coloring_unicorn_tea_party.png', category: 'fun' },
     { id: 'bunny_cake', name: '토끼와 케이크', file: 'coloring_bunny_cake.png', category: 'fun' },
     { id: 'icecream_party', name: '아이스크림 파티', file: 'coloring_icecream_party.png', category: 'fun' },
-    { id: 'carousel_pony', name: '신나는 회전목마', file: 'coloring_carousel_pony.png', category: 'fun' }
+    { id: 'carousel_pony', name: '신나는 회전목마', file: 'coloring_carousel_pony.png', category: 'fun' },
+    /* 중장비·탈것·로봇 (7종) */
+    { id: 'excavator_truck', name: '포크레인과 덤프트럭', file: 'coloring_excavator_truck.png', category: 'vehicle' },
+    { id: 'fire_truck', name: '출동! 소방차', file: 'coloring_fire_truck.png', category: 'vehicle' },
+    { id: 'police_car', name: '출동! 경찰차', file: 'coloring_police_car.png', category: 'vehicle' },
+    { id: 'helicopter', name: '하늘의 헬리콥터', file: 'coloring_helicopter.png', category: 'vehicle' },
+    { id: 'robot_friend', name: '멋진 로봇 친구', file: 'coloring_robot_friend.png', category: 'vehicle' },
+    { id: 'animal_train', name: '동물 친구 기차', file: 'coloring_animal_train.png', category: 'vehicle' },
+    { id: 'space_astronaut', name: '우주 여행', file: 'coloring_space_astronaut.png', category: 'vehicle' },
+    /* 자유 그리기 (1종) */
+    { id: 'blank', name: '빈 도화지', file: null, category: 'blank' }
   ];
 
   /* Closed-path SVG fallback artwork (1200x900) for offline/file:// fallback */

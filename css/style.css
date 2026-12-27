@@ -883,8 +883,8 @@ select:focus-visible {
 .category-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: var(--space-md);
+  gap: 6px;
+  margin-bottom: 12px;
   overflow-x: auto;
   padding-bottom: 4px;
   scrollbar-width: none;
@@ -893,7 +893,7 @@ select:focus-visible {
 
 .category-chip {
   min-height: 36px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: var(--rounded-full);
   background: var(--surface-container);
   color: var(--on-surface-variant);
@@ -901,7 +901,24 @@ select:focus-visible {
   font-size: var(--body-size);
   white-space: nowrap;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-micro);
+}
+
+.cat-count {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: var(--rounded-full);
+  background: rgba(124, 82, 170, 0.14);
+  color: var(--secondary);
+}
+
+.category-chip.active .cat-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
 }
 
 .category-chip:hover {
@@ -914,11 +931,11 @@ select:focus-visible {
   box-shadow: var(--shadow-grape);
 }
 
-/* Template Grid */
+/* Template Grid (Compact 4-column iPad grid to minimize scrolling) */
 .template-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 12px;
 }
 
 .template-card {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yuha-sketchbook-v3.3';
+const CACHE_NAME = 'yuha-sketchbook-v3.4';
 
 const CORE_ASSETS = [
   './',
@@ -44,7 +44,13 @@ const CORE_ASSETS = [
   './coloring_anime_ice_princess.png',
   './coloring_ribbon_bunny.png',
   './coloring_crown_kitten.png',
-  './coloring_jewel_unicorn.png'
+  './coloring_jewel_unicorn.png',
+  './coloring_anime_mermaid.png',
+  './coloring_anime_ballerina.png',
+  './coloring_anime_fairy.png',
+  './coloring_ribbon_puppy.png',
+  './coloring_princess_cake.png',
+  './coloring_crown_parfait.png'
 ];
 
 self.addEventListener('install', (event) => {
