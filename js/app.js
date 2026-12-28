@@ -118,6 +118,7 @@
   /* Current export preview dataUrl */
   let currentExportDataUrl = '';
   let currentExportFilename = '';
+  let externalSaveContext = null;
 
   /* ---------- Helpers ---------- */
   let toastTimer = null;
@@ -811,6 +812,12 @@
       const title = document.createElement('span');
       title.className = 'gallery-title';
       title.textContent = item.title || '유하의 그림';
+      if (item.modeLabel) {
+        const tag = document.createElement('span');
+        tag.className = 'gallery-mode-tag';
+        tag.textContent = item.modeLabel;
+        meta.appendChild(tag);
+      }
       const dateEl = document.createElement('span');
       dateEl.className = 'gallery-date';
       const dt = new Date(item.createdAt || Date.now());
@@ -890,8 +897,61 @@
     showToast('유하의 그림을 파일로 저장했어요!');
   }
 
+  function renderExternalFramedCanvas(imgEl, titleStr, withFrame) {
+    const out = document.createElement('canvas');
+    if (!withFrame) {
+      out.width = CANVAS_W;
+      out.height = CANVAS_H;
+      out.getContext('2d').drawImage(imgEl, 0, 0, CANVAS_W, CANVAS_H);
+      return out;
+    }
+    const pad = 42;
+    const bottomBar = 96;
+    out.width = CANVAS_W + pad * 2;
+    out.height = CANVAS_H + pad + bottomBar;
+    const ctx = out.getContext('2d');
+    const bgGrad = ctx.createLinearGradient(0, 0, out.width, out.height);
+    bgGrad.addColorStop(0, '#ffe8f5');
+    bgGrad.addColorStop(0.5, '#f4eaff');
+    bgGrad.addColorStop(1, '#e6f7ff');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, out.width, out.height);
+
+    ctx.save();
+    roundRectPath(ctx, pad, pad, CANVAS_W, CANVAS_H, 24);
+    ctx.clip();
+    ctx.drawImage(imgEl, pad, pad, CANVAS_W, CANVAS_H);
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(194, 32, 127, 0.22)';
+    ctx.lineWidth = 4;
+    roundRectPath(ctx, pad, pad, CANVAS_W, CANVAS_H, 24);
+    ctx.stroke();
+
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+    ctx.fillStyle = '#c2207f';
+    ctx.font = '900 32px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`✨ ${titleStr}`, pad + 8, CANVAS_H + pad + bottomBar / 2);
+
+    ctx.fillStyle = '#604868';
+    ctx.font = '700 24px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(dateStr, out.width - pad - 8, CANVAS_H + pad + bottomBar / 2);
+    return out;
+  }
+
   function refreshSavePreview() {
     const withFrame = saveFrameCheckbox ? saveFrameCheckbox.checked : true;
+    if (externalSaveContext && externalSaveContext.imgEl) {
+      const outCanvas = renderExternalFramedCanvas(externalSaveContext.imgEl, externalSaveContext.title, withFrame);
+      currentExportDataUrl = outCanvas.toDataURL('image/png');
+      currentExportFilename = `yuha-studio-${Date.now()}.png`;
+      if (savePreviewImg) savePreviewImg.src = currentExportDataUrl;
+      return;
+    }
     const outCanvas = renderCompositeCanvas(withFrame);
     currentExportDataUrl = outCanvas.toDataURL('image/png');
     currentExportFilename = `yuha-sketchbook-${Date.now()}.png`;
@@ -901,6 +961,7 @@
   }
 
   async function openSaveCelebration() {
+    externalSaveContext = null;
     Audio.playEffect('save');
     Effects.launchConfetti();
 
@@ -915,6 +976,7 @@
     const item = {
       id: `art_${Date.now()}`,
       title: getTemplateTitle(state.templateId),
+      modeLabel: '🎨 스케치북',
       templateId: state.templateId,
       dataUrl: currentExportDataUrl,
       thumbUrl: makeCompositeThumbnailUrl(),
@@ -924,6 +986,45 @@
     galleryItems.unshift(item);
     updateGalleryCountBadge();
   }
+
+  function openExternalSaveModal(cfg) {
+    const img = new Image();
+    img.onload = async () => {
+      externalSaveContext = { imgEl: img, title: cfg.title || '유하의 작품' };
+      Audio.playEffect('save');
+      Effects.launchConfetti();
+      if (saveBadgeBanner) saveBadgeBanner.textContent = cfg.praiseText || '🎉 멋지게 완성했어요!';
+      refreshSavePreview();
+      openModal(saveModal);
+
+      const thumb = document.createElement('canvas');
+      thumb.width = 360;
+      thumb.height = 270;
+      thumb.getContext('2d').drawImage(img, 0, 0, 360, 270);
+
+      const item = {
+        id: `art_${Date.now()}`,
+        title: cfg.title || '유하의 작품',
+        modeLabel: cfg.modeLabel || '✨ 꾸미기',
+        templateId: 'studio',
+        dataUrl: currentExportDataUrl,
+        thumbUrl: thumb.toDataURL('image/jpeg', 0.84),
+        createdAt: Date.now()
+      };
+      await Storage.saveGalleryItem(item);
+      galleryItems.unshift(item);
+      updateGalleryCountBadge();
+    };
+    img.src = cfg.rawDataUrl;
+  }
+
+  function openGalleryModal() {
+    setModalView('gallery');
+    openModal(templateModal);
+  }
+
+  YuhaApp.openExternalSaveModal = openExternalSaveModal;
+  YuhaApp.openGalleryModal = openGalleryModal;
 
   /* ---------- Pointer Events (iPad Touch & Apple Pencil) ---------- */
   function getCanvasPoint(e) {

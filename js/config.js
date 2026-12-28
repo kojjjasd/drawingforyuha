@@ -4,7 +4,7 @@
   const YuhaApp = global.YuhaApp = global.YuhaApp || {};
 
   YuhaApp.CONFIG = {
-    APP_VERSION: 'v3.4',
+    APP_VERSION: 'v4.0',
     CANVAS_W: 1200,
     CANVAS_H: 900,
     MAX_UNDO: 16,

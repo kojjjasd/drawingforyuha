@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yuha-sketchbook-v3.4';
+const CACHE_NAME = 'yuha-sketchbook-v4.0';
 
 const CORE_ASSETS = [
   './',
@@ -6,7 +6,9 @@ const CORE_ASSETS = [
   './manifest.json',
   './icon-180.png',
   './icon-512.png',
+  './nail_hand_base.png',
   './css/style.css',
+  './css/modes.css',
   './js/config.js',
   './js/templates.js',
   './js/storage.js',
@@ -16,6 +18,8 @@ const CORE_ASSETS = [
   './js/drawing.js',
   './js/photo.js',
   './js/app.js',
+  './js/modes/nail.js',
+  './js/modes/hub.js',
   './coloring_fairy_mushroom.png',
   './coloring_rainbow_unicorn.png',
   './coloring_cat_baker.png',
@@ -69,18 +73,36 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((response) => {
+  const url = new URL(event.request.url);
+  const isImage = url.pathname.endsWith('.png') || url.pathname.endsWith('.jpg');
+
+  if (isImage) {
+    /* Cache-first for static coloring PNGs */
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
             const clone = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
           }
           return response;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+        });
+      })
+    );
+    return;
+  }
+
+  /* Network-first for HTML/CSS/JS so updates always load immediately, with offline cache fallback */
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

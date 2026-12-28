@@ -7,22 +7,73 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="유하의 스케치북">
   <meta name="theme-color" content="#c2207f">
-  <title>유하의 스케치북 v3.4</title>
+  <title>유하의 놀이방 · 스케치북 v4.0</title>
   <link rel="icon" type="image/png" href="icon-180.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/modes.css?v=43">
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="nail-drag-ghost" id="nail-drag-ghost" aria-hidden="true"><img id="nail-drag-ghost-img" alt=""></div>
 
-  <div class="app-shell" id="app-shell">
+  <!-- ==================== 0. HOME PLAYROOM HUB ==================== -->
+  <section class="mode-screen active" id="home-hub" aria-label="유하의 놀이방 홈">
+    <header class="hub-header">
+      <div class="hub-brand">
+        <span class="hub-logo" aria-hidden="true">🎀</span>
+        <div class="hub-title-group">
+          <h1><em>유하</em>의 놀이방</h1>
+          <p>오늘 어떤 반짝이는 놀이를 해볼까요?</p>
+        </div>
+      </div>
+      <span class="version-tag">v4.0</span>
+    </header>
+
+    <div class="hub-grid hub-grid-3">
+      <button type="button" class="hub-card card-sketch" id="hub-go-sketch">
+        <span class="hub-card-icon" aria-hidden="true">🎨</span>
+        <div class="hub-card-body">
+          <span class="hub-card-badge">도안 35종 · 펄·무지개</span>
+          <h2 class="hub-card-title">유하의 스케치북</h2>
+          <p class="hub-card-desc">공주·요정·동물·중장비 도안을 예쁘게 색칠하고 도장으로 꾸며요</p>
+        </div>
+      </button>
+
+      <button type="button" class="hub-card card-nail" id="hub-go-nail">
+        <span class="hub-card-icon" aria-hidden="true">💅</span>
+        <div class="hub-card-body">
+          <span class="hub-card-badge">NEW · 네일·반지·팔찌</span>
+          <h2 class="hub-card-title">네일 &amp; 주얼리 살롱</h2>
+          <p class="hub-card-desc">예쁜 공주 손에 펄 매니큐어와 보석 파츠를 꾸미고, 반지와 팔찌를 착용해 봐요</p>
+        </div>
+      </button>
+
+      <button type="button" class="hub-card card-gallery hub-card-wide" id="hub-go-gallery">
+        <span class="hub-card-icon" aria-hidden="true">🖼️</span>
+        <div class="hub-card-body">
+          <span class="hub-card-badge">내 작품 보관함</span>
+          <h2 class="hub-card-title">유하의 전시관</h2>
+          <p class="hub-card-desc">내가 그린 스케치북 그림과 반짝이는 네일·주얼리 작품을 한곳에서 모아보고 저장해요</p>
+        </div>
+      </button>
+    </div>
+
+    <footer class="hub-footer">
+      <span>✨ 공주 메이크업 &amp; 옷입히기 모드도 앞으로 추가할 수 있어요!</span>
+    </footer>
+  </section>
+
+  <!-- ==================== 1. SKETCHBOOK MODE ==================== -->
+  <div class="app-shell mode-screen" id="app-shell">
     <!-- Top Bar -->
     <header class="top-bar">
       <div class="bar-group">
+        <button type="button" class="pill-btn btn-home-pill" data-go-home aria-label="홈으로" title="유하의 놀이방 홈">🏠</button>
         <h1 class="brand-title">
           <span class="brand-badge" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -223,7 +274,68 @@
 
       <div class="dock-tray-row">
         <div class="palette-tray" id="palette-tray" role="region" aria-label="색상 및 도장 선택"></div>
-        <span class="version-tag" id="version-tag">v3.0</span>
+        <span class="version-tag" id="version-tag">v4.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== 2. NAIL & JEWELRY SALON MODE ==================== -->
+  <div class="studio-shell mode-screen" id="nail-shell" aria-label="네일 및 주얼리 살롱">
+    <header class="top-bar">
+      <div class="bar-group">
+        <button type="button" class="pill-btn btn-home-pill" data-go-home aria-label="홈으로">🏠 홈</button>
+        <h2 class="brand-title"><span>💅 <em>네일 &amp; 주얼리</em> 살롱</span></h2>
+      </div>
+      <div class="bar-group">
+        <button type="button" class="pill-btn btn-sky" id="btn-nail-zoom">🔍 손톱 확대</button>
+        <button type="button" class="pill-btn icon-pill" id="btn-nail-undo" disabled>↩️ 되돌리기</button>
+        <button type="button" class="pill-btn btn-primary" id="btn-nail-save">💾 저장</button>
+        <button type="button" class="pill-btn btn-danger-soft" id="btn-nail-clear">🧼 전체 지우기</button>
+      </div>
+    </header>
+
+    <main class="studio-workspace">
+      <aside class="studio-rail" aria-label="네일 및 주얼리 도구">
+        <div class="studio-rail-section" id="nail-tool-list">
+          <p class="studio-rail-label">꾸미기 도구</p>
+          <button type="button" class="studio-tool-btn active" data-tool="polish"><span class="tool-emoji">🖌️</span><span>바르기</span></button>
+          <button type="button" class="studio-tool-btn" data-tool="charm"><span class="tool-emoji">💎</span><span>파츠</span></button>
+          <button type="button" class="studio-tool-btn" data-tool="ring"><span class="tool-emoji">💍</span><span>반지</span></button>
+          <button type="button" class="studio-tool-btn" data-tool="bracelet"><span class="tool-emoji">📿</span><span>팔찌</span></button>
+          <button type="button" class="studio-tool-btn" data-tool="remover"><span class="tool-emoji">🧼</span><span>지우기</span></button>
+        </div>
+      </aside>
+
+      <section class="canvas-stage">
+        <div class="stage-toast" id="nail-toast" role="status" aria-live="polite"></div>
+        <div class="zoom-finger-bar" id="nail-zoom-bar" aria-label="확대할 손가락 선택">
+          <button type="button" class="zoom-finger-btn" data-finger="0">엄지</button>
+          <button type="button" class="zoom-finger-btn" data-finger="1">검지</button>
+          <button type="button" class="zoom-finger-btn" data-finger="2">중지</button>
+          <button type="button" class="zoom-finger-btn" data-finger="3">약지</button>
+          <button type="button" class="zoom-finger-btn" data-finger="4">새끼</button>
+          <button type="button" class="zoom-finger-btn" data-finger="-1">🖐️ 전체 손</button>
+        </div>
+        <div class="canvas-frame" id="nail-canvas-frame">
+          <canvas id="nail-canvas" width="1200" height="900" aria-label="네일아트 캔버스"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer class="palette-dock">
+      <div class="dock-header">
+        <div class="dock-tabs" id="nail-dock-tabs">
+          <button type="button" class="dock-tab active" data-color-tab="glitter">✨ 펄·진주 색</button>
+          <button type="button" class="dock-tab" data-color-tab="normal">일반 색</button>
+        </div>
+        <div class="dock-context-title" id="nail-dock-context" style="display:none;"></div>
+        <div class="dock-meta">
+          <div class="tool-hint-pill" id="nail-hint-pill">🖌️ 손톱 위를 쓱쓱 문질러 반짝이는 매니큐어를 발라요!</div>
+        </div>
+      </div>
+      <div class="dock-tray-row">
+        <div class="palette-tray" id="nail-palette-tray"></div>
+        <span class="version-tag">v4.0</span>
       </div>
     </footer>
   </div>
@@ -323,14 +435,16 @@
   </div>
 
   <!-- Modular Vanilla JS (zero build step, works on GitHub Pages & locally) -->
-  <script src="js/config.js"></script>
-  <script src="js/templates.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/pearl.js"></script>
-  <script src="js/effects.js"></script>
-  <script src="js/drawing.js"></script>
-  <script src="js/photo.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=40"></script>
+  <script src="js/templates.js?v=40"></script>
+  <script src="js/storage.js?v=40"></script>
+  <script src="js/audio.js?v=40"></script>
+  <script src="js/pearl.js?v=40"></script>
+  <script src="js/effects.js?v=40"></script>
+  <script src="js/drawing.js?v=40"></script>
+  <script src="js/photo.js?v=40"></script>
+  <script src="js/app.js?v=40"></script>
+  <script src="js/modes/nail.js?v=44"></script>
+  <script src="js/modes/hub.js?v=44"></script>
 </body>
 </html>
